@@ -176,7 +176,7 @@ window.SITE = {
           '<p>This is a personal portfolio and blog. Views are my own and not those of my employer or any client. Project descriptions are generalised, and all code, table names and sample numbers are illustrative. No client names, client code or confidential information are shared.</p>' +
         '</div>' +
         '<nav class="sf-links" aria-label="Footer">' +
-          '<a href="/">Portfolio</a><a href="/blog/">Blog</a><a href="/community.html">Community</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a>' +
+          '<a href="/">Portfolio</a><a href="/blog/">Blog</a><a href="/community.html">Community</a><a href="/privacy.html">Privacy</a><a href="/rss.html">RSS</a>' +
           '<a href="/Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-footer">Resume</a>' +
           '<span class="sf-copy">© ' + y + ' Praneeth Mongar · <a href="#top" class="sf-up">Back to top ↑</a></span>' +
         '</nav>' +
