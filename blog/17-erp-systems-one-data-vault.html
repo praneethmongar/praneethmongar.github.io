@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 ERP Systems, One Data Vault | Praneeth Mongar</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Five lessons from loading 17+ supply chain ERP systems into one Data Vault 2.0 model on Snowflake, from profiling to go-live. Written for freshers and working engineers.">
+<link rel="canonical" href="https://praneethmongar.github.io/blog/17-erp-systems-one-data-vault.html">
+<meta property="og:title" content="17 ERP systems, one Data Vault: what loading them into Snowflake taught me">
+<meta property="og:description" content="Five lessons from loading 17+ supply chain ERP systems into one Data Vault 2.0 model on Snowflake.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://praneethmongar.github.io/blog/17-erp-systems-one-data-vault.html">
+<meta property="og:image" content="https://praneethmongar.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://praneethmongar.github.io/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"17 ERP systems, one Data Vault: what loading them into Snowflake taught me","author":{"@type":"Person","name":"Praneeth Mongar","url":"https://praneethmongar.github.io/"},"datePublished":"2026-11-28","image":"https://praneethmongar.github.io/og-image.png","mainEntityOfPage":"https://praneethmongar.github.io/blog/17-erp-systems-one-data-vault.html"}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --fg:#14202B; --muted:#526270; --line:#D5DCE2;
+  --accent:#0A6C8C; --accent-soft:#DDEFF5; --hub:#0A6C8C; --link:#B45309; --sat:#4D7C0F;
+  --code-bg:#0F1B24; --code-fg:#E6EDF2; --code-cm:#8FA3B2; --code-kw:#7FD6EE; --code-str:#F0C987;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F161C; --surface:#17212A; --fg:#E6EDF2; --muted:#93A3B0; --line:#2A3946;
+  --accent:#5BC0DE; --accent-soft:#143342; --hub:#5BC0DE; --link:#F0B35A; --sat:#9AD35A;
+  --code-bg:#0A1117;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F161C; --surface:#17212A; --fg:#E6EDF2; --muted:#93A3B0; --line:#2A3946;
+  --accent:#5BC0DE; --accent-soft:#143342; --hub:#5BC0DE; --link:#F0B35A; --sat:#9AD35A;
+  --code-bg:#0A1117;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);box-shadow:0 1px 0 var(--line);padding-block:10px}
+.topbar .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.back{font-size:.92rem;text-decoration:none;font-weight:500}
+.themebtn{font:inherit;font-size:.85rem;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+article{max-width:720px;margin:0 auto;padding-block:40px 72px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5.6vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.55rem;font-weight:700;letter-spacing:-.01em;margin-top:48px;margin-bottom:12px}
+h3{font-size:1.15rem;margin-top:28px;margin-bottom:8px}
+p{margin:0 0 18px}
+.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.92rem;margin:18px 0 28px}
+.lead{font-size:1.2rem;color:var(--fg)}
+.tldr{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px;margin:28px 0}
+.tldr ol{margin:8px 0 0;padding-left:22px}
+.tldr li{margin-bottom:4px}
+.callout{background:var(--accent-soft);border-radius:10px;padding:16px 18px;margin:24px 0}
+.callout p:last-child{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.steps{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:s}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.9rem;line-height:1.4;counter-increment:s;min-width:0}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:600;font-size:.85rem;margin-bottom:6px}
+.steps b{display:block;font-family:var(--display);font-size:1rem}
+@media (max-width:640px){.steps{grid-template-columns:1fr 1fr}.steps li:last-child{grid-column:1/-1}}
+pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.6;margin:20px 0}
+code{font-family:var(--mono);font-size:.9em}
+p code,li code{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.cm{color:var(--code-cm)} .kw{color:var(--code-kw)} .st{color:var(--code-str)}
+ul.plain{padding-left:22px} ul.plain li{margin-bottom:6px}
+hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
+.author{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.author h3{margin:0}
+.author p{margin:0;color:var(--muted)}
+.disclaimer{font-size:.85rem;color:var(--muted);margin-top:18px}
+.topnote{font-size:.88rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-left:4px solid #D9A91C;border-radius:8px;padding:10px 14px;margin:-8px 0 28px}
+.author .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-weight:500}
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Praneeth Mongar's blog" href="/feed.xml">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="back" href="../">← Praneeth Mongar</a>
+  <button class="themebtn" id="theme" type="button">Theme: auto</button>
+</div></header>
+
+<main id="main"><article>
+  <span class="label">Blog · Data Engineering · Snowflake</span>
+  <h1 style="margin-top:10px">17 ERP systems, one Data Vault: what loading them into Snowflake taught me</h1>
+  <div class="meta"><span>Praneeth Mongar</span><span>November 2026</span><span>8 min read</span></div>
+  <p class="topnote"><b>Personal blog.</b> Views are my own. Examples and code are simplified and illustrative, with no client details. <a href="#disclaimer">Full disclaimer</a></p>
+
+  <p class="lead">The 17th ERP system was much easier than the first. Not because the data got simpler, but because I stopped treating every system as a new problem and started following the same steps every time.</p>
+
+  <p>For about two years at Infosys, I worked as a Snowflake developer on a large supply chain data programme. The job sounded simple: take data from more than 17 different ERP systems and load it into one Data Vault 2.0 model on Snowflake, so the business could see everything in one place.</p>
+
+  <p>I owned each system end to end, from the first look at the raw data to watching it in production after go-live. This post is what I learned, written for the version of me who joined as a trainee in 2022, and for anyone moving from "I know SQL" to "I run pipelines in production".</p>
+
+  <div class="tldr">
+    <b>The short version</b>
+    <ol>
+      <li>Profile the data before you build anything.</li>
+      <li>Make every source system look the same.</li>
+      <li>Let code check the data, not people.</li>
+      <li>Go-live is the middle of the job, not the end.</li>
+      <li>Move code through environments the same way every time.</li>
+    </ol>
+  </div>
+
+  <h2>First, the problem in plain words</h2>
+  <p>Imagine 17 shops in one company, each keeping its own notebook. One writes the date as day-month-year, another as month-day-year. One calls a customer "CUST_0042", another just "42". One keeps old records, another overwrites them. Now someone asks: "How much did we ship to this customer last year, across all shops?"</p>
+  <p>That is what many ERP systems look like to a data engineer. Each one is correct in its own world, and they rarely agree with each other.</p>
+  <p>Data Vault 2.0 is a way of modelling data that handles this well. It splits everything into three kinds of tables:</p>
+  <ul class="plain">
+    <li><b>Hub</b>: the list of unique business keys, like customer IDs. Think of it as the contacts list on your phone.</li>
+    <li><b>Link</b>: the relationship between keys, like "this customer placed this order". Think of it as your call log.</li>
+    <li><b>Satellite</b>: the details and how they change over time, like a customer's address. Think of it as a diary: you never erase a page, you add a new one.</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 640 400" role="img" aria-label="Three ERP sources feed hub tables for customer and order, a link table connecting them, and satellite tables holding history">
+      <g font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17">
+        <g fill="none" stroke="var(--muted)" stroke-width="2">
+          <rect x="30" y="24" width="160" height="52" rx="8"/><rect x="240" y="24" width="160" height="52" rx="8"/><rect x="450" y="24" width="160" height="52" rx="8"/>
+        </g>
+        <g fill="var(--fg)" text-anchor="middle">
+          <text x="110" y="56">ERP 01</text><text x="320" y="56">ERP 07</text><text x="530" y="56">ERP 17</text>
+        </g>
+        <g stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 6">
+          <path d="M110 76 L130 150"/><path d="M320 76 L150 150"/><path d="M320 76 L490 150"/><path d="M530 76 L510 150"/>
+        </g>
+        <rect x="40" y="150" width="200" height="64" rx="10" fill="var(--hub)" opacity=".14" stroke="var(--hub)" stroke-width="2.5"/>
+        <rect x="400" y="150" width="200" height="64" rx="10" fill="var(--hub)" opacity=".14" stroke="var(--hub)" stroke-width="2.5"/>
+        <text x="140" y="180" text-anchor="middle" font-weight="600" fill="var(--hub)">HUB</text>
+        <text x="140" y="202" text-anchor="middle" fill="var(--fg)">customer</text>
+        <text x="500" y="180" text-anchor="middle" font-weight="600" fill="var(--hub)">HUB</text>
+        <text x="500" y="202" text-anchor="middle" fill="var(--fg)">order</text>
+        <path d="M240 182 L400 182" stroke="var(--link)" stroke-width="2.5"/>
+        <rect x="225" y="236" width="190" height="60" rx="10" fill="var(--link)" opacity=".14" stroke="var(--link)" stroke-width="2.5"/>
+        <path d="M320 182 L320 236" stroke="var(--link)" stroke-width="2.5"/>
+        <text x="320" y="262" text-anchor="middle" font-weight="600" fill="var(--link)">LINK</text>
+        <text x="320" y="284" text-anchor="middle" fill="var(--fg)">customer ↔ order</text>
+        <path d="M140 214 L140 310 M500 214 L500 310" stroke="var(--sat)" stroke-width="2.5"/>
+        <rect x="40" y="310" width="200" height="64" rx="10" fill="var(--sat)" opacity=".14" stroke="var(--sat)" stroke-width="2.5"/>
+        <rect x="400" y="310" width="200" height="64" rx="10" fill="var(--sat)" opacity=".14" stroke="var(--sat)" stroke-width="2.5"/>
+        <text x="140" y="338" text-anchor="middle" font-weight="600" fill="var(--sat)">SATELLITE</text>
+        <text x="140" y="360" text-anchor="middle" fill="var(--fg)">address history</text>
+        <text x="500" y="338" text-anchor="middle" font-weight="600" fill="var(--sat)">SATELLITE</text>
+        <text x="500" y="360" text-anchor="middle" fill="var(--fg)">status history</text>
+      </g>
+    </svg>
+    <figcaption>Every source feeds the same hubs, links and satellites. Adding the 17th system means adding new loads, not redesigning the model.</figcaption>
+  </figure>
+
+  <p>The big benefit: when a new ERP arrives, you don't redesign anything. You map it into the same hubs, links and satellites. That is what made 17 systems possible.</p>
+
+  <h2>The five steps I repeated for every system</h2>
+  <ol class="steps">
+    <li><b>Profile</b>Look at the raw data before trusting it.</li>
+    <li><b>Map</b>Match source fields to the model, raise the gaps.</li>
+    <li><b>Build</b>Hubs, links, satellites and load procedures.</li>
+    <li><b>Release</b>Dev → QA → Pre-Prod → Prod.</li>
+    <li><b>Support</b>Watch the loads for 1–2 weeks after go-live.</li>
+  </ol>
+  <p>Each lesson below comes from one of these steps.</p>
+
+  <h2>Lesson 1: Profile the data before you build anything</h2>
+  <p>As a fresher, my instinct was to start writing code as soon as I got the requirements. The most useful habit I built instead was spending the first day just asking the data simple questions.</p>
+<pre><code><span class="cm">-- First questions for any new source table</span>
+<span class="kw">SELECT</span>
+    <span class="kw">COUNT</span>(*)                            <span class="kw">AS</span> total_rows,
+    <span class="kw">COUNT</span>(<span class="kw">DISTINCT</span> customer_id)          <span class="kw">AS</span> distinct_keys,
+    <span class="kw">COUNT_IF</span>(customer_id <span class="kw">IS NULL</span>)       <span class="kw">AS</span> missing_keys,
+    <span class="kw">MIN</span>(created_date)                    <span class="kw">AS</span> oldest_record,
+    <span class="kw">MAX</span>(created_date)                    <span class="kw">AS</span> newest_record
+<span class="kw">FROM</span> staging.erp07_customer;</code></pre>
+  <p>Five numbers, and already you know a lot. If <code>total_rows</code> and <code>distinct_keys</code> don't match, there are duplicates. If <code>missing_keys</code> isn't zero, some records can't be loaded into a hub as they are. If the oldest date says 1900, someone used a placeholder.</p>
+  <p>Every gap I found went into an Azure DevOps ticket and was settled with the business <i>before</i> development. Fixing a question on day one takes an email. Fixing it after go-live takes a reload, a meeting and an apology.</p>
+
+  <h2>Lesson 2: Make every source system look the same</h2>
+  <p>With 17 systems, the worst thing you can do is write 17 different styles of code. By the third or fourth ERP, I had a pattern: the same naming, the same columns, the same load procedure shape. A new system meant filling in a known shape, not inventing a new one.</p>
+<pre><code><span class="cm">-- Hub load: add only business keys we have never seen before</span>
+<span class="kw">INSERT INTO</span> raw_vault.hub_customer (hub_customer_hk, customer_id, load_dts, record_source)
+<span class="kw">SELECT DISTINCT</span>
+    <span class="kw">MD5</span>(<span class="kw">UPPER</span>(<span class="kw">TRIM</span>(src.customer_id))),
+    src.customer_id,
+    <span class="kw">CURRENT_TIMESTAMP</span>(),
+    <span class="st">'ERP_07'</span>
+<span class="kw">FROM</span> staging.erp07_customer src
+<span class="kw">WHERE</span> src.customer_id <span class="kw">IS NOT NULL</span>
+  <span class="kw">AND NOT EXISTS</span> (
+      <span class="kw">SELECT</span> 1 <span class="kw">FROM</span> raw_vault.hub_customer h
+      <span class="kw">WHERE</span> h.hub_customer_hk = <span class="kw">MD5</span>(<span class="kw">UPPER</span>(<span class="kw">TRIM</span>(src.customer_id)))
+  );</code></pre>
+  <p>Two small details in that query matter a lot. <code>UPPER(TRIM(...))</code> means " cust42" and "CUST42" become the same key. And <code>record_source</code> tells you, months later, exactly which system a row came from. In real multi-source projects, the hash key often includes a source or tenant code too, so that "42" in one ERP never collides with "42" in another.</p>
+  <div class="callout"><p><b>For freshers:</b> consistency beats cleverness. A boring, predictable pattern that anyone on the team can read is worth more than a smart query only you understand.</p></div>
+
+  <h2>Lesson 3: Let code check the data, not people</h2>
+  <p>Early on, a lot of testing meant running the same comparison queries by hand: count the rows in the source, count them in Snowflake, compare, repeat for every table. It was slow, and slow checks get skipped.</p>
+  <p>So I built a Python validation framework that ran the same checks automatically on both sides and reported pass or fail. It cut our QA effort by about 30%. The core idea fits in a few lines:</p>
+<pre><code><span class="cm"># Run the same checks on source and target, then compare the answers</span>
+CHECKS = {
+    <span class="st">"row_count"</span>:     <span class="st">"SELECT COUNT(*) FROM {t}"</span>,
+    <span class="st">"distinct_keys"</span>: <span class="st">"SELECT COUNT(DISTINCT {k}) FROM {t}"</span>,
+    <span class="st">"null_keys"</span>:     <span class="st">"SELECT SUM(CASE WHEN {k} IS NULL THEN 1 ELSE 0 END) FROM {t}"</span>,
+}
+
+<span class="kw">def</span> validate(src_cur, tgt_cur, src_table, tgt_table, key):
+    results = []
+    <span class="kw">for</span> name, sql <span class="kw">in</span> CHECKS.items():
+        src_cur.execute(sql.format(t=src_table, k=key))
+        tgt_cur.execute(sql.format(t=tgt_table, k=key))
+        s, t = src_cur.fetchone()[0], tgt_cur.fetchone()[0]
+        results.append((name, s, t, <span class="st">"PASS"</span> <span class="kw">if</span> s == t <span class="kw">else</span> <span class="st">"FAIL"</span>))
+    <span class="kw">return</span> results</code></pre>
+  <p>The real framework did more than this, but the lesson is the same: if you run a check more than twice, turn it into code. It runs the same way every time, it never gets tired at 7 pm, and its output can go straight into a test report.</p>
+
+  <h2>Lesson 4: Go-live is the middle of the job, not the end</h2>
+  <p>I used to think "deployed to production" meant done. In reality, the first one to two weeks after each ERP went live were some of the most important. I monitored every scheduled load, and I ran orphan analysis: looking for records that point to something that doesn't exist.</p>
+<pre><code><span class="cm">-- Orphans: links pointing to a customer the hub has never seen</span>
+<span class="kw">SELECT</span> l.hub_customer_hk, <span class="kw">COUNT</span>(*) <span class="kw">AS</span> orphan_rows
+<span class="kw">FROM</span> raw_vault.link_customer_order l
+<span class="kw">LEFT JOIN</span> raw_vault.hub_customer h
+       <span class="kw">ON</span> l.hub_customer_hk = h.hub_customer_hk
+<span class="kw">WHERE</span> h.hub_customer_hk <span class="kw">IS NULL</span>
+<span class="kw">GROUP BY</span> l.hub_customer_hk;</code></pre>
+  <p>An orphan usually means a load ran in the wrong order, a key was formatted differently in one place, or the source sent an order before it sent the customer. None of these show up as an error. The pipeline says "success", and the numbers are still wrong. Watching closely after go-live is how you catch the problems that don't announce themselves.</p>
+
+  <h2>Lesson 5: Move code through environments the same way every time</h2>
+  <p>Every change went from GitHub through Dev, QA, Pre-Prod and Prod using Azure DevOps pipelines. Nobody edited production by hand. It felt slow at first. Then I saw what it gave us: when something broke, we knew exactly what changed, when, and who approved it.</p>
+  <p>The same discipline helped in SIT and UAT meetings, where I demonstrated loads live to the client. When your release process is predictable, a live demo stops being scary. That client-facing delivery is also what later earned me an INSTA Award (Certificate of Appreciation) at Infosys.</p>
+
+  <h2>What I'd tell my day-one self</h2>
+  <p>When I joined as a trainee, I thought data engineering was mostly about knowing tools: Snowflake, ADF, Spark, Python. The tools matter, but they weren't what made 17 systems work. What made it work was:</p>
+  <ul class="plain">
+    <li>asking the data questions before writing code,</li>
+    <li>choosing boring, repeatable patterns,</li>
+    <li>automating every check I'd otherwise do by hand,</li>
+    <li>and staying with the work after it shipped.</li>
+  </ul>
+  <p>Today I build Azure Data Factory pipelines for another legacy migration, and the same habits still apply. Different tools, same lessons.</p>
+  <p>If you're a student or fresher reading this: learn SQL deeply, get curious about what the numbers mean to the business, and don't skip the "boring" work. That is where you learn the most.</p>
+
+  <div class="callout" style="margin-top:40px"><p><b>Enjoyed this?</b> I share every new post on <a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="post-follow-linkedin">LinkedIn</a>, so follow me there to catch the next one. Got a question? <a href="mailto:praneethmongar@gmail.com?subject=Question%20about%20your%20Data%20Vault%20post">Email me</a>, and good questions become future posts.</p></div>
+
+  <hr>
+  <div class="author">
+    <span class="label">About the author</span>
+    <h3>Praneeth Mongar</h3>
+    <p>Data engineer at Infosys, Hyderabad, with 4+ years across Snowflake, Azure Data Factory, SQL and Python, mostly on supply chain and legacy-to-cloud migrations.</p>
+    <div class="links">
+      <a href="../">Portfolio</a>
+      <a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" data-track="post-linkedin">LinkedIn</a>
+      <a href="mailto:praneethmongar@gmail.com">Email</a>
+    </div>
+  </div>
+  <p class="disclaimer" id="disclaimer">Views are my own and not those of my employer or any client. All examples, code, table names and numbers in sample data are simplified and illustrative. No client names, client code or confidential information are shared.</p>
+</article></main>
+
+<footer id="site-footer"></footer>
+<script>
+var themes=['auto','dark','light'], ti=0;
+document.getElementById('theme').addEventListener('click',function(){
+  ti=(ti+1)%3; var t=themes[ti];
+  if(t==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',t);
+  this.textContent='Theme: '+t;
+});
+</script>
+</body>
+</html>

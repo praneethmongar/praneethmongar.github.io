@@ -1,0 +1,221 @@
+/* ============================================================
+   SITE SETTINGS: the only part you normally need to edit
+   ============================================================ */
+window.SITE = {
+  // Visitor counter: free Abacus service, no sign-up needed.
+  // The namespace is just a unique name for your counters. Don't change it later,
+  // or the counts start again from zero.
+  counterApi: 'https://abacus.jasoncameron.dev',
+  counterNamespace: 'praneethmongar.github.io',
+  // Hide a public counter until it reaches this number (0 = always show)
+  minCountToShow: 0,
+  lastUpdated: '2026-11-29',
+  // Quick facts for recruiters on the homepage. Empty values stay hidden.
+  recruiter: {
+    role: 'Data Engineer (Senior Systems Engineer, Infosys)',
+    experience: '4+ years',
+    location: 'Hyderabad, India',
+    stack: 'Snowflake · Azure Data Factory · SQL · Python · Data Vault 2.0',
+    openTo: '',        // e.g. 'Senior Data Engineer roles'
+    noticePeriod: '',  // e.g. '60 days'
+    workMode: ''       // e.g. 'Hybrid or remote, open to relocation'
+  },
+  // Social links shown in the footer of every page.
+  // Paste your profile link between the quotes. Empty links stay hidden.
+  social: [
+    { name: 'LinkedIn',  icon: 'linkedin',  url: 'https://www.linkedin.com/in/praneeth-mongar-a68138205/' },
+    { name: 'Naukri',    icon: 'naukri',    url: '' },
+    { name: 'GitHub',    icon: 'github',    url: 'https://github.com/praneethmongar' },
+    { name: 'YouTube',   icon: 'youtube',   url: '' },
+    { name: 'Instagram', icon: 'instagram', url: '' },
+    { name: 'Email',     icon: 'email',     url: 'mailto:praneethmongar@gmail.com' }
+  ],
+  // Newest post first. Add one entry here each time you publish.
+  posts: [
+    {
+      path: '/blog/17-erp-systems-one-data-vault.html',
+      title: '17 ERP systems, one Data Vault: what loading them into Snowflake taught me',
+      date: '2026-11-28',
+      dateLabel: 'November 2026',
+      mins: 8,
+      tags: ['Snowflake', 'Data Vault', 'Lessons'],
+      summary: 'Five lessons from profiling, building, releasing and supporting 17+ supply chain ERP systems on one Data Vault 2.0 model.'
+    }
+  ]
+};
+
+/* ============================================================
+   Below this line: analytics loader, counters and footer
+   ============================================================ */
+(function () {
+  var S = window.SITE;
+  var API = S.counterApi + '/';
+  var NS = S.counterNamespace;
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
+  // ---------- 1. Counter helpers ----------
+  function store(kind, k, v) { // safe sessionStorage/localStorage access
+    try { var st = window[kind]; if (v === undefined) return st.getItem(k); st.setItem(k, v); } catch (e) { return null; }
+  }
+  function keyFor(path) {
+    if (path === '/' || path === '/index.html') return 'page-home';
+    var k = 'page-' + path.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/\/index$/, '').replace(/[^A-Za-z0-9_.-]+/g, '-');
+    return k.slice(0, 64);
+  }
+  function call(verb, key) {
+    return fetch(API + verb + '/' + NS + '/' + key, { keepalive: verb === 'hit' }).then(function (r) {
+      if (r.status === 404) return 0;
+      if (!r.ok) throw new Error('counter ' + r.status);
+      return r.json().then(function (j) { return j.value || 0; });
+    });
+  }
+  window.SITE.count = call; window.SITE.keyFor = keyFor; // used by the stats page
+
+  // ---------- 2. Record this visit (anonymous totals only) ----------
+  function source() {
+    var ref = (new URLSearchParams(location.search).get('ref') || '').toLowerCase();
+    var known = ['linkedin', 'resume', 'naukri', 'github', 'google', 'instagram', 'youtube', 'whatsapp'];
+    if (known.indexOf(ref) > -1) return ref;
+    var r = document.referrer;
+    if (!r || r.indexOf(location.host) > -1) return 'direct';
+    if (/linkedin|lnkd\.in/.test(r)) return 'linkedin';
+    if (/google\./.test(r)) return 'google';
+    if (/github\.com/.test(r)) return 'github';
+    if (/naukri/.test(r)) return 'naukri';
+    if (/instagram/.test(r)) return 'instagram';
+    if (/youtube|youtu\.be/.test(r)) return 'youtube';
+    if (/whatsapp/.test(r)) return 'whatsapp';
+    return 'other';
+  }
+  function device() {
+    var w = Math.min(screen.width, screen.height);
+    return w < 600 ? 'mobile' : w < 900 ? 'tablet' : 'desktop';
+  }
+  var known = {}; // values we already learned from a hit
+  function track() {
+    // Opening /stats.html marks this browser as yours, so your own visits aren't counted
+    if (location.pathname === '/stats.html') store('localStorage', 'pm-owner', '1');
+    if (LOCAL || store('localStorage', 'pm-owner')) return Promise.resolve();
+    var jobs = [], page = keyFor(location.pathname);
+    if (!store('sessionStorage', 'pm-session')) { // once per browser session
+      store('sessionStorage', 'pm-session', '1');
+      var returning = store('localStorage', 'pm-seen');
+      store('localStorage', 'pm-seen', '1');
+      jobs.push(call('hit', 'total').then(function (v) { known.total = v; }));
+      ['src-' + source(), 'dev-' + device(), 'visitor-' + (returning ? 'returning' : 'new')].forEach(function (k) { call('hit', k).catch(function () {}); });
+    }
+    if (!store('sessionStorage', 'pm-' + page)) { // once per page per session
+      store('sessionStorage', 'pm-' + page, '1');
+      jobs.push(call('hit', page).then(function (v) { known[page] = v; }));
+    }
+    return Promise.all(jobs.map(function (j) { return j.catch(function () {}); }));
+  }
+  // Clicks on anything with data-track="name" (resume downloads, LinkedIn, etc.)
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-track]');
+    if (el && !LOCAL && !store('localStorage', 'pm-owner')) call('hit', 'click-' + el.getAttribute('data-track')).catch(function () {});
+  });
+
+  // ---------- 3. Show counts ----------
+  function getKey(k) { return k in known ? Promise.resolve(known[k]) : call('get', k); }
+  function fmt(n) { return n.toLocaleString('en-IN'); }
+  function show(el, n) { el.textContent = n < S.minCountToShow ? '—' : fmt(n); }
+  function blogTotal() {
+    var fails = 0;
+    return Promise.all(S.posts.map(function (p) { return getKey(keyFor(p.path)).catch(function () { fails++; return 0; }); }))
+      .then(function (a) {
+        if (fails === S.posts.length) throw new Error('counter unavailable');
+        return a.reduce(function (x, y) { return x + y; }, 0);
+      });
+  }
+  function fillCounters() {
+    var any = false, els = document.querySelectorAll('[data-c]'), jobs = [];
+    [].forEach.call(els, function (el) {
+      var key = el.getAttribute('data-c');
+      var p = key === 'BLOG' ? blogTotal() : getKey(key === 'TOTAL' ? 'total' : keyFor(key === 'self' ? location.pathname : key));
+      jobs.push(p.then(function (n) { any = true; show(el, n); }).catch(function () { el.textContent = '—'; }));
+    });
+    Promise.all(jobs).then(function () {
+      var dot = document.querySelector('.sf-dot'), st = document.querySelector('.sf-state');
+      if (dot) dot.classList.toggle('on', any);
+      if (st) st.textContent = any ? 'live' : 'counter offline';
+    });
+  }
+
+  // 3. Footer (identity + social, monitor, disclaimer, links), rendered on every page
+  var ICONS = { // simple generic symbols, drawn with lines (24x24)
+    linkedin:  '<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10.5h4.5M14 14h3"/>',
+    naukri:    '<rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 13h18M12 12v2"/>',
+    github:    '<path d="M8.5 8 4 12l4.5 4M15.5 8 20 12l-4.5 4M13.5 5.5l-3 13"/>',
+    youtube:   '<rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/>',
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9" fill="currentColor"/>',
+    email:     '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>'
+  };
+  function socialLinks() {
+    return S.social.filter(function (s) { return s.url; }).map(function (s) {
+      var ext = s.url.indexOf('mailto:') !== 0;
+      return '<a class="sf-soc" href="' + s.url + '"' + (ext ? ' target="_blank" rel="noopener me"' : '') +
+        ' aria-label="' + s.name + '" title="' + s.name + '" data-track="footer-' + s.icon + '">' +
+        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[s.icon] || ICONS.email) + '</svg>' +
+        '<span>' + s.name + '</span></a>';
+    }).join('');
+  }
+  function footer() {
+    var f = document.getElementById('site-footer');
+    if (!f) return;
+    var y = new Date().getFullYear();
+    f.className = 'sf';
+    f.innerHTML =
+      '<div class="sf-in">' +
+        '<div class="sf-top">' +
+          '<div class="sf-id"><b>Praneeth Mongar</b><span>Data Engineer · Snowflake · Azure Data Factory · Data Vault</span><span>Hyderabad, India</span></div>' +
+          '<nav class="sf-social" aria-label="Social profiles">' + socialLinks() + '</nav>' +
+        '</div>' +
+        '<div class="sf-disc" role="note" aria-label="Disclaimer">' +
+          '<span class="sf-badge">Disclaimer</span>' +
+          '<p>This is a personal portfolio and blog. Views are my own and not those of my employer or any client. Project descriptions are generalised, and all code, table names and sample numbers are illustrative. No client names, client code or confidential information are shared.</p>' +
+        '</div>' +
+        '<nav class="sf-links" aria-label="Footer">' +
+          '<a href="/">Portfolio</a><a href="/blog/">Blog</a><a href="/community.html">Community</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a>' +
+          '<a href="/Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-footer">Resume</a>' +
+          '<span class="sf-copy">© ' + y + ' Praneeth Mongar · <a href="#top" class="sf-up">Back to top ↑</a></span>' +
+        '</nav>' +
+      '</div>';
+  }
+
+  // 4. Post lists
+  function forms() {
+    [].forEach.call(document.querySelectorAll('[data-posts]'), function (box) {
+      box.innerHTML = S.posts.map(function (p) {
+        return '<a class="post-item" href="' + p.path + '">' +
+          '<span class="label">' + p.dateLabel + ' · ' + p.mins + ' min read</span>' +
+          '<b>' + p.title + '</b><span class="sum">' + p.summary + '</span>' +
+          '<span class="tags">' + p.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</span></a>';
+      }).join('');
+    });
+  }
+
+  // Recruiter snapshot (homepage)
+  function snapshot() {
+    var box = document.getElementById('snapshot'), R = S.recruiter;
+    if (!box || !R) return;
+    var rows = [['Role', R.role], ['Experience', R.experience], ['Location', R.location], ['Core stack', R.stack],
+                ['Open to', R.openTo], ['Notice period', R.noticePeriod], ['Work mode', R.workMode]]
+      .filter(function (r) { return r[1]; });
+    box.innerHTML = '<div class="snap-head"><b>Quick facts for recruiters</b><span>Everything you need for a first screen</span></div>' +
+      '<dl>' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="snap-acts">' +
+        '<a class="snap-main" href="/Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-snapshot">Download resume (PDF)</a>' +
+        '<a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="linkedin-snapshot">LinkedIn</a>' +
+        '<a href="mailto:praneethmongar@gmail.com?subject=Opportunity%20for%20Praneeth%20Mongar" data-track="email-snapshot">Email me</a>' +
+      '</div>';
+  }
+
+  function start() {
+    snapshot();
+    footer(); forms(); track().then(fillCounters);
+    var up = document.querySelector('.sf-up');
+    if (up) up.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

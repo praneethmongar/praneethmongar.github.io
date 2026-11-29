@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Praneeth Mongar</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="How praneethmongar.github.io counts visits and handles email subscriptions.">
+<link rel="canonical" href="https://praneethmongar.github.io/privacy.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="back" href="/">← Praneeth Mongar</a>
+  <button class="themebtn" id="theme" type="button">Theme: auto</button>
+</div></header>
+
+<main id="main"><article>
+  <span class="label">Privacy</span>
+  <h1 style="margin-top:10px">How this site handles your data</h1>
+  <p class="lead" style="margin-top:18px">Short version: I count visits anonymously so I know which posts help people. I don't know who you are, and I don't use cookies or ads.</p>
+
+  <h2>Visit counting</h2>
+  <p>This site uses a small piece of its own code and the free <a href="https://v2.jasoncameron.dev/abacus" rel="noopener">Abacus</a> counting service to keep running totals. When you visit, it adds 1 to a few counters:</p>
+  <ul class="plain">
+    <li>the page you opened, and the site total (once per visit)</li>
+    <li>the general type of site that linked here, such as LinkedIn, Google or "direct"</li>
+    <li>your device type: phone, tablet or computer</li>
+    <li>whether this browser has visited before</li>
+    <li>clicks on a few buttons, such as "Download resume"</li>
+  </ul>
+  <p>Only the totals are stored. No names, emails, IP addresses, cookies or individual visit records are kept by this site, and nothing follows you to other websites. To remember that a visit was already counted, your own browser keeps a small note that never leaves your device.</p>
+
+  <h2>Your choices</h2>
+  <p>You can block the counter with any content blocker and the site works the same. This site does not collect email addresses or any other personal details. Questions? Write to <a href="mailto:praneethmongar@gmail.com">praneethmongar@gmail.com</a>.</p>
+  <p style="color:var(--muted)">Last updated: November 2026</p>
+</article></main>
+
+<footer id="site-footer"></footer>
+<script>
+var themes=['auto','dark','light'], ti=0;
+document.getElementById('theme').addEventListener('click',function(){
+  ti=(ti+1)%3; var t=themes[ti];
+  if(t==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',t);
+  this.textContent='Theme: '+t;
+});
+</script>
+</body>
+</html>

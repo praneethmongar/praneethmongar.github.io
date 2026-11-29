@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Praneeth Mongar</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Data engineering blog by Praneeth Mongar: lessons from real Snowflake, Azure Data Factory and Data Vault projects, written so freshers can follow.">
+<link rel="canonical" href="https://praneethmongar.github.io/blog/">
+<meta property="og:title" content="Blog | Praneeth Mongar">
+<meta property="og:description" content="Lessons from real data engineering projects, explained simply.">
+<meta property="og:image" content="https://praneethmongar.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Praneeth Mongar's blog" href="/feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="back" href="/">← Praneeth Mongar</a>
+  <button class="themebtn" id="theme" type="button">Theme: auto</button>
+</div></header>
+
+<main id="main"><article>
+  <span class="label">Blog</span>
+  <h1 style="margin-top:10px">Notes from real data projects</h1>
+  <p class="lead" style="margin-top:18px">What I learn building pipelines, migrations and warehouses, written so a fresher can follow and an experienced engineer still finds something useful.</p>
+  <div class="posts" data-posts style="margin-top:28px"></div>
+  <p style="margin-top:28px;color:var(--muted)">New posts are shared on <a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener">LinkedIn</a>. Follow there to catch the next one.</p>
+</article></main>
+
+<footer id="site-footer"></footer>
+<script>
+var themes=['auto','dark','light'], ti=0;
+document.getElementById('theme').addEventListener('click',function(){
+  ti=(ti+1)%3; var t=themes[ti];
+  if(t==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',t);
+  this.textContent='Theme: '+t;
+});
+</script>
+</body>
+</html>

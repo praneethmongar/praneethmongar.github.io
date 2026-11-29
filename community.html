@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community | Praneeth Mongar</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Follow Praneeth Mongar's data engineering writing: real project lessons on Snowflake, Azure Data Factory, SQL and Data Vault, explained simply.">
+<link rel="canonical" href="https://praneethmongar.github.io/community.html">
+<meta property="og:title" content="Community | Praneeth Mongar">
+<meta property="og:description" content="Real data engineering lessons, explained simply.">
+<meta property="og:image" content="https://praneethmongar.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Praneeth Mongar's blog" href="/feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.who div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.who b{display:block;font-family:var(--display);font-size:1.05rem;margin-bottom:4px}
+.who p{margin:0;font-size:.95rem;color:var(--muted);line-height:1.55}
+.ways{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.ways a{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 14px;text-decoration:none;font-weight:500;font-size:.95rem}
+.ways a:hover{border-color:var(--accent)}
+.ways a.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+@media (max-width:600px){.who{grid-template-columns:1fr}}
+</style>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="back" href="/">← Praneeth Mongar</a>
+  <button class="themebtn" id="theme" type="button">Theme: auto</button>
+</div></header>
+
+<main id="main"><article>
+  <span class="label">Community</span>
+  <h1 style="margin-top:10px">Learn data engineering from real projects</h1>
+  <p class="lead" style="margin-top:18px">Real lessons from production work on Snowflake, Azure Data Factory, SQL and Data Vault, explained so anyone can follow. Here's how to keep up with new posts.</p>
+
+  <div class="ways" style="margin-top:20px">
+    <a class="primary" href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="community-linkedin-top">Follow on LinkedIn</a>
+    <a href="/blog/">Read the blog</a>
+    <a href="mailto:praneethmongar@gmail.com?subject=Question%20from%20your%20blog" data-track="community-question-top">Ask me a question</a>
+  </div>
+  <p style="margin-top:12px;color:var(--muted);font-size:.95rem">Every new post is shared on LinkedIn, so following there is the easiest way to never miss one.</p>
+
+  <h2>Who it's for</h2>
+  <div class="who">
+    <div><b>Students and freshers</b><p>Plain-language explanations of how data jobs really work, and what to learn first.</p></div>
+    <div><b>Working engineers</b><p>Patterns, checks and lessons from ETL/ELT, migrations and Snowflake in production.</p></div>
+    <div><b>Recruiters and hiring managers</b><p>A clear, ongoing view of how I think, work and explain technical problems.</p></div>
+    <div><b>Business and data teams</b><p>Practical notes on moving from legacy systems to the cloud without losing trust in the numbers.</p></div>
+  </div>
+
+  <h2>What you'll get</h2>
+  <ul class="plain">
+    <li>Lessons from real projects, with sample SQL and Python you can try</li>
+    <li>Beginner-friendly explainers on Data Vault, Snowflake and pipelines</li>
+    <li>Career notes for people starting out in data and IT</li>
+  </ul>
+
+  <h2>Latest posts</h2>
+  <div class="posts" data-posts></div>
+
+  <h2>Ways to follow and connect</h2>
+  <div class="ways">
+    <a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="community-linkedin">Follow on LinkedIn</a>
+    <a href="/feed.xml" data-track="community-rss">RSS feed</a>
+    <a href="mailto:praneethmongar@gmail.com?subject=Question%20from%20your%20blog" data-track="community-question">Ask me a question</a>
+  </div>
+  <p style="margin-top:16px;color:var(--muted)">Students: send me the question you'd like explained simply. The most common ones become future posts.</p>
+</article></main>
+
+<footer id="site-footer"></footer>
+<script>
+var themes=['auto','dark','light'], ti=0;
+document.getElementById('theme').addEventListener('click',function(){
+  ti=(ti+1)%3; var t=themes[ti];
+  if(t==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',t);
+  this.textContent='Theme: '+t;
+});
+</script>
+</body>
+</html>

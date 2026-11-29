@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Stats | Praneeth Mongar</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+article{max-width:960px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .k{font-size:.82rem;color:var(--muted)}
+.tile .v{font-family:var(--display);font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile .s{font-size:.8rem;color:var(--muted)}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.grp h2{font-size:1.1rem;margin:0 0 10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:.92rem}
+.row:first-of-type{border-top:0}
+.row .n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:6px;background:var(--accent-soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+.status{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin-top:4px}
+.wide{grid-column:1/-1}
+@media (max-width:720px){.tiles{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}}
+</style>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="back" href="/">← Praneeth Mongar</a>
+  <button class="themebtn" id="refresh" type="button">Refresh</button>
+</div></header>
+<main id="main"><article>
+  <span class="label">Private stats · not linked from the site</span>
+  <h1 style="margin-top:10px">Site analytics</h1>
+  <p class="status" id="status">Loading…</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Total visits</div><div class="v" id="t-total">—</div><div class="s">one per browser session</div></div>
+    <div class="tile"><div class="k">Portfolio visits</div><div class="v" id="t-home">—</div><div class="s">homepage</div></div>
+    <div class="tile"><div class="k">Blog reads</div><div class="v" id="t-blog">—</div><div class="s">all posts</div></div>
+    <div class="tile"><div class="k">Resume downloads</div><div class="v" id="t-resume">—</div><div class="s">all resume buttons</div></div>
+    <div class="tile"><div class="k">LinkedIn clicks</div><div class="v" id="t-li">—</div><div class="s">from any page</div></div>
+    <div class="tile"><div class="k">Returning visitors</div><div class="v" id="t-ret">—</div><div class="s">share of visits</div></div>
+  </div>
+
+  <div class="groups" id="groups"></div>
+  <p class="status" style="margin-top:20px">Counts are anonymous totals from the free Abacus service. Visits are counted once per browser session, and ad blockers or privacy tools may block some. Bookmark this page; it isn't linked anywhere on the site and search engines are told to skip it.</p>
+</article></main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = window.SITE;
+  var GROUPS = [
+    { title: 'Pages', rows: [['Homepage', '/'], ['Blog list', '/blog/']].concat(S.posts.map(function (p) { return ['Post: ' + p.title, p.path]; })).concat([['Community', '/community.html'], ['Privacy', '/privacy.html'], ['404 page', '/404.html']]).map(function (r) { return [r[0], S.keyFor(r[1])]; }) },
+    { title: 'Where visitors came from', rows: [['Direct or bookmark', 'direct'], ['LinkedIn', 'linkedin'], ['Google', 'google'], ['Resume link (?ref=resume)', 'resume'], ['Naukri', 'naukri'], ['GitHub', 'github'], ['Instagram', 'instagram'], ['YouTube', 'youtube'], ['WhatsApp', 'whatsapp'], ['Other websites', 'other']].map(function (r) { return [r[0], 'src-' + r[1]]; }) },
+    { title: 'Devices', rows: [['Phone', 'dev-mobile'], ['Tablet', 'dev-tablet'], ['Computer', 'dev-desktop']] },
+    { title: 'New vs returning', rows: [['New visitors', 'visitor-new'], ['Returning visitors', 'visitor-returning']] },
+    { title: 'Button clicks', wide: true, rows: [
+      ['Resume: recruiter quick facts', 'resume-download-snapshot'], ['Resume: homepage hero', 'resume-download-hero'], ['Resume: "What brings you here?"', 'resume-download-start'], ['Resume: contact section', 'resume-download-contact'], ['Resume: footer', 'resume-download-footer'],
+      ['LinkedIn: contact section', 'linkedin-contact'], ['LinkedIn: footer', 'footer-linkedin'], ['LinkedIn: community page', 'community-linkedin-top'], ['LinkedIn: community (bottom)', 'community-linkedin'], ['LinkedIn: blog post', 'post-follow-linkedin'], ['LinkedIn: post author box', 'post-linkedin'],
+      ['LinkedIn: recruiter quick facts', 'linkedin-snapshot'], ['Email: recruiter quick facts', 'email-snapshot'], ['Copy email', 'copy-email'], ['Footer: email', 'footer-email'], ['Footer: GitHub', 'footer-github'], ['Footer: Naukri', 'footer-naukri'], ['Footer: YouTube', 'footer-youtube'], ['Footer: Instagram', 'footer-instagram'],
+      ['Community: top nav', 'nav-community'], ['Community: "What brings you here?"', 'start-community'], ['Community: blog section', 'blog-section-community'], ['Ask a question', 'community-question-top'], ['Ask a question (bottom)', 'community-question'], ['RSS', 'community-rss']
+    ].map(function (r) { return [r[0], 'click-' + r[1]]; }) }
+  ];
+  var V = {};
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  function get(key, tries) { // gentle, one at a time, to respect the service's rate limit
+    return S.count('get', key).catch(function (e) {
+      if ((tries || 0) < 2) return sleep(10500).then(function () { return get(key, (tries || 0) + 1); });
+      throw e;
+    });
+  }
+  function fmt(n) { return n == null ? '—' : n.toLocaleString('en-IN'); }
+  function render() {
+    var box = document.getElementById('groups');
+    box.innerHTML = GROUPS.map(function (g) {
+      var max = Math.max.apply(null, g.rows.map(function (r) { return V[r[1]] || 0; }).concat([1]));
+      return '<section class="grp' + (g.wide ? ' wide' : '') + '"><h2>' + g.title + '</h2>' + g.rows.map(function (r) {
+        var v = V[r[1]];
+        return '<div class="row"><span>' + r[0] + '</span><span class="n">' + fmt(v) + '</span><span class="bar"><i style="width:' + Math.round(100 * (v || 0) / max) + '%"></i></span></div>';
+      }).join('') + '</section>';
+    }).join('');
+    var sum = function (pred) { var t = 0, seen = false; for (var k in V) if (pred(k)) { t += V[k] || 0; seen = true; } return seen ? t : null; };
+    document.getElementById('t-total').textContent = fmt(V.total);
+    document.getElementById('t-home').textContent = fmt(V['page-home']);
+    document.getElementById('t-blog').textContent = fmt(sum(function (k) { return S.posts.some(function (p) { return S.keyFor(p.path) === k; }); }));
+    document.getElementById('t-resume').textContent = fmt(sum(function (k) { return k.indexOf('click-resume-download') === 0; }));
+    document.getElementById('t-li').textContent = fmt(sum(function (k) { return /^click-.*linkedin/.test(k); }));
+    var n = V['visitor-new'] || 0, r = V['visitor-returning'] || 0;
+    document.getElementById('t-ret').textContent = n + r ? Math.round(100 * r / (n + r)) + '%' : '—';
+  }
+  async function load() {
+    var keys = ['total'];
+    GROUPS.forEach(function (g) { g.rows.forEach(function (r) { keys.push(r[1]); }); });
+    var st = document.getElementById('status'), failed = 0;
+    for (var i = 0; i < keys.length; i++) {
+      st.textContent = 'Loading ' + (i + 1) + ' of ' + keys.length + '…';
+      try { V[keys[i]] = await get(keys[i]); } catch (e) { failed++; }
+      if (i % 4 === 3) render();
+      await sleep(380);
+    }
+    render();
+    st.textContent = failed ? 'Loaded with ' + failed + ' counters unavailable. Try Refresh in a minute.' : 'Updated ' + new Date().toLocaleString('en-IN');
+  }
+  render(); load();
+  document.getElementById('refresh').addEventListener('click', function () { V = {}; render(); load(); });
+});
+</script>
+<footer id="site-footer"></footer>
+</body>
+</html>

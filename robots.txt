@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /indexold.html
+Disallow: /stats.html
+Sitemap: https://praneethmongar.github.io/sitemap.xml

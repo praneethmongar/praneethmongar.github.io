@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Praneeth Mongar · Data Engineering Blog</title>
+  <link>https://praneethmongar.github.io/blog/</link>
+  <atom:link href="https://praneethmongar.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Lessons from real data engineering projects on Snowflake, Azure Data Factory, SQL and Data Vault, explained simply.</description>
+  <language>en</language>
+  <lastBuildDate>Sat, 28 Nov 2026 12:00:00 +0530</lastBuildDate>
+  <item>
+    <title>17 ERP systems, one Data Vault: what loading them into Snowflake taught me</title>
+    <link>https://praneethmongar.github.io/blog/17-erp-systems-one-data-vault.html</link>
+    <guid isPermaLink="true">https://praneethmongar.github.io/blog/17-erp-systems-one-data-vault.html</guid>
+    <pubDate>Sat, 28 Nov 2026 12:00:00 +0530</pubDate>
+    <description>Five lessons from profiling, building, releasing and supporting 17+ supply chain ERP systems on one Data Vault 2.0 model on Snowflake.</description>
+  </item>
+</channel>
+</rss>
