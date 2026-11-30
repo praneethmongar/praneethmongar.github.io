@@ -84,6 +84,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
 .author .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-weight:500}
 </style>
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/listen.js" defer></script>
 <link rel="alternate" type="application/rss+xml" title="Praneeth Mongar's blog" href="/feed.xml">
 <script src="/assets/site.js" defer></script>
 </head>
@@ -91,13 +92,14 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="in">
   <a class="back" href="../">← Praneeth Mongar</a>
-  <button class="themebtn" id="theme" type="button">Theme: auto</button>
+  <div class="tb-tools"><button class="themebtn" type="button" data-listen data-track="listen-post-top" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="theme" type="button">Theme: auto</button></div>
 </div></header>
 
-<main id="main"><article>
+<main id="main"><article data-listen-article>
   <span class="label">Blog · Data Engineering · Snowflake</span>
   <h1 style="margin-top:10px">17 ERP systems, one Data Vault: what loading them into Snowflake taught me</h1>
   <div class="meta"><span>Praneeth Mongar</span><span>November 2026</span><span>8 min read</span></div>
+  <p style="margin:-12px 0 22px" data-listen-skip><button class="listen-cta" type="button" data-listen data-track="listen-post" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span data-listen-label>Listen to this post</span></button></p>
   <p class="topnote"><b>Personal blog.</b> Views are my own. Examples and code are simplified and illustrative, with no client details. <a href="#disclaimer">Full disclaimer</a></p>
 
   <p class="lead">The 17th ERP system was much easier than the first. Not because the data got simpler, but because I stopped treating every system as a new problem and started following the same steps every time.</p>
@@ -251,7 +253,7 @@ CHECKS = {
   <p>Today I build Azure Data Factory pipelines for another legacy migration, and the same habits still apply. Different tools, same lessons.</p>
   <p>If you're a student or fresher reading this: learn SQL deeply, get curious about what the numbers mean to the business, and don't skip the "boring" work. That is where you learn the most.</p>
 
-  <div class="callout" style="margin-top:40px"><p><b>Enjoyed this?</b> I share every new post on <a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="post-follow-linkedin">LinkedIn</a>, so follow me there to catch the next one. Got a question? <a href="mailto:praneethmongar@gmail.com?subject=Question%20about%20your%20Data%20Vault%20post">Email me</a>, and good questions become future posts.</p></div>
+  <div class="callout" style="margin-top:40px" data-listen-skip><p><b>Enjoyed this?</b> I share every new post on <a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="post-follow-linkedin">LinkedIn</a>, so follow me there to catch the next one. Got a question? <a href="mailto:praneethmongar@gmail.com?subject=Question%20about%20your%20Data%20Vault%20post">Email me</a>, and good questions become future posts.</p></div>
 
   <hr>
   <div class="author">

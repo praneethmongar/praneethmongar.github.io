@@ -198,22 +198,6 @@ button.ghost .ic2{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
 h2[id]{scroll-margin-top:96px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);padding-block:10px;box-shadow:0 1px 0 var(--line)}
-.speaking{outline:3px solid var(--accent);outline-offset:10px;border-radius:12px}
-.player{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.14);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.player[hidden]{display:none}
-.pl-in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.pl-info{display:flex;flex-direction:column;min-width:0;flex:1 1 180px}
-.pl-info b{font-family:var(--display);font-size:1.02rem}
-.pl-info span{color:var(--muted);font-size:.82rem}
-.pl-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pl-ctl button,.pl-ctl select{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:6px 11px;cursor:pointer}
-.pl-ctl .btn{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);min-width:92px}
-.pl-ctl label{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
-.pl-ctl select{max-width:190px}
-.pl-bar{height:4px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}
-.pl-bar>div{height:100%;width:0;background:var(--accent)}
-.pl-note{max-width:1040px;margin:6px auto 0;color:var(--muted);font-size:.76rem}
-body.has-player .wrap{padding-bottom:190px}
 @media (max-width:700px){.topbar{position:static;box-shadow:none}h2[id]{scroll-margin-top:16px}}
 .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .nav{display:flex;flex-wrap:wrap;gap:6px}
@@ -284,7 +268,7 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
       <button type="button" data-go="blog-h">Blog</button>
       <button type="button" data-go="contact-h">Contact</button>
     </nav>
-    <div class="tools"><button class="themebtn" id="listen" type="button" aria-pressed="false"><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><a class="themebtn" href="community.html" data-track="nav-community">Community</a><button class="themebtn" id="theme" type="button">Theme: auto</button></div>
+    <div class="tools"><button class="themebtn" id="listen" type="button" aria-pressed="false" data-track="listen-home-top"><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><a class="themebtn" href="community.html" data-track="nav-community">Community</a><button class="themebtn" id="theme" type="button">Theme: auto</button></div>
   </header>
   <main id="main">
 
@@ -341,7 +325,7 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
       <div class="chips">
         <span class="chip">Azure Data Factory</span><span class="chip">Snowflake</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Data Vault</span><span class="chip">Azure DevOps</span>
       </div>
-      <div class="cta"><a class="li-btn" href="Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-hero">Download resume (PDF)</a><a class="ghost" href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener">LinkedIn profile</a><button class="ghost" id="listen2" type="button" aria-pressed="false"><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span>Listen to my profile</span></button></div>
+      <div class="cta"><a class="li-btn" href="Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-hero">Download resume (PDF)</a><a class="ghost" href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener">LinkedIn profile</a><button class="ghost" id="listen2" type="button" aria-pressed="false" data-track="listen-home-hero"><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span>Listen to my profile</span></button></div>
     </div>
     <div class="query" aria-label="Profile summary shown as a query result">
       <div class="query-bar"><span class="kw">SELECT</span> * <span class="kw">FROM</span> engineer;</div>
@@ -533,22 +517,7 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
 
 <footer id="site-footer"></footer>
 
-<div class="player" id="player" role="region" aria-label="Audio player for this profile" hidden>
-  <div class="pl-in">
-    <div class="pl-info"><b id="plsec">Introduction</b><span id="plstep">Section 1 of 8</span></div>
-    <div class="pl-ctl">
-      <button type="button" id="plprev" aria-label="Previous section">Prev</button>
-      <button type="button" id="plplay" class="btn">Pause</button>
-      <button type="button" id="plnext" aria-label="Next section">Next</button>
-      <label>Speed <select id="plspeed" aria-label="Speed"><option value="0.9">0.9x</option><option value="1" selected>1x</option><option value="1.15">1.15x</option><option value="1.3">1.3x</option></select></label>
-      <label>Voice <select id="plvoice" aria-label="Voice"></select></label>
-      <button type="button" id="plstop">Close</button>
-    </div>
-  </div>
-  <div class="pl-in"><div class="pl-bar" style="flex:1 1 100%"><div id="plfill"></div></div></div>
-  <p class="pl-note">The voice is generated by your device and varies by browser. Choose another voice if you prefer.</p>
-</div>
-
+<script src="assets/listen.js"></script>
 <script>
 var CASES = [
  {art:"dv",tags:["Snowflake","Data Vault","Stored procedures","SQL","Azure DevOps","Git","CI/CD","Tidal scheduler"],tag:"Flagship", name:"Data Vault 2.0 ingestion for 17+ ERP systems",
@@ -789,9 +758,8 @@ document.getElementById('theme').addEventListener('click',function(){
 })();
 
 (function(){
-  var synth=window.speechSynthesis;
+  if(!window.PMListen)return;
   var b1=document.getElementById('listen'), b2=document.getElementById('listen2');
-  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){[b1,b2].forEach(function(b){if(b)b.hidden=true});return}
   var SECS=[
    {t:'Introduction',sel:'.hero',say:[
     'Hello, and thank you for visiting my portfolio.',
@@ -827,76 +795,7 @@ document.getElementById('theme').addEventListener('click',function(){
     'Thank you for listening.',
     'You can email me or find me on LinkedIn using the links at the bottom of this page, and you can download my resume as a P D F.']}
   ];
-  var words=0; SECS.forEach(function(x){words+=x.say.join(' ').split(/\s+/).length});
-  var mins=Math.max(1,Math.round(words/150));
-  var lab=document.querySelector('#listen2 span'); if(lab) lab.textContent='Listen to my profile (about '+mins+' min)';
-
-  var pl=document.getElementById('player'), plsec=document.getElementById('plsec'), plstep=document.getElementById('plstep'),
-      plplay=document.getElementById('plplay'), plprev=document.getElementById('plprev'), plnext=document.getElementById('plnext'),
-      plstop=document.getElementById('plstop'), plspeed=document.getElementById('plspeed'), plvoice=document.getElementById('plvoice'), plfill=document.getElementById('plfill');
-  var voices=[], voice=null, rate=1, si=0, qi=0, playing=false, finished=false, token=0;
-  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  function score(v){var s=0,n=v.name||'';if(/Natural|Neural|Online/i.test(n))s+=10;if(/Google/i.test(n))s+=6;if(/^en[-_](GB|IN|US|AU)/i.test(v.lang||''))s+=2;if(v.localService===false)s+=1;return s}
-  function loadVoices(){
-    var all=(synth.getVoices()||[]).filter(function(v){return /^en/i.test(v.lang||'')});
-    all.sort(function(a,b){return score(b)-score(a)});
-    voices=all; plvoice.textContent='';
-    all.forEach(function(v,i){var o=document.createElement('option');o.value=String(i);o.textContent=v.name+' ('+v.lang+')';plvoice.appendChild(o)});
-    var saved=load('pm-voice'), idx=0;
-    if(saved) all.forEach(function(v,i){if(v.name===saved)idx=i});
-    voice=all[idx]||null; if(all.length) plvoice.value=String(idx);
-    plvoice.parentNode.hidden=all.length<2;
-  }
-  if(synth.addEventListener) synth.addEventListener('voiceschanged',function(){if(!pl.hidden)loadVoices()});
-  var sp=load('pm-rate'); if(sp&&/^[0-9.]+$/.test(sp)){rate=+sp;plspeed.value=sp}
-
-  function secEl(i){return document.querySelector(SECS[i].sel)}
-  function clearHl(){SECS.forEach(function(x,k){var el=secEl(k);if(el)el.classList.remove('speaking')})}
-  function enter(){
-    if(SECS[si].enter)SECS[si].enter();
-    clearHl(); var el=secEl(si);
-    if(el){el.classList.add('speaking');var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}
-    ui();
-  }
-  function ui(){
-    plsec.textContent=SECS[si].t;
-    plstep.textContent='Section '+(si+1)+' of '+SECS.length;
-    plplay.textContent=playing?'Pause':(finished?'Play again':'Play');
-    plfill.style.width=(Math.min(1,(si+qi/SECS[si].say.length)/SECS.length)*100)+'%';
-    [b1,b2].forEach(function(b){if(b)b.setAttribute('aria-pressed',(playing&&!pl.hidden)?'true':'false')});
-  }
-  function say(){
-    if(!playing)return;
-    var sec=SECS[si];
-    if(qi>=sec.say.length){
-      if(si+1<SECS.length){si++;qi=0;enter();say()}
-      else{playing=false;finished=true;clearHl();ui()}
-      return;
-    }
-    var my=token,u=new SpeechSynthesisUtterance(sec.say[qi]);
-    u.rate=rate; if(voice){u.voice=voice;u.lang=voice.lang}else{u.lang='en-US'}
-    u.onend=function(){if(my!==token||!playing)return;qi++;ui();say()};
-    u.onerror=function(e){if(my!==token)return;if(e&&(e.error==='interrupted'||e.error==='canceled'))return;playing=false;ui()};
-    synth.speak(u);
-  }
-  function again(){token++;synth.cancel();setTimeout(function(){if(playing)say()},80)}
-  function start(i){pl.hidden=false;document.body.classList.add('has-player');loadVoices();finished=false;si=i;qi=0;playing=true;token++;synth.cancel();enter();setTimeout(say,80)}
-  function pause(){playing=false;token++;synth.cancel();ui()}
-  function resume(){if(finished){start(0);return}playing=true;ui();again()}
-  function stop(){playing=false;finished=false;token++;synth.cancel();pl.hidden=true;document.body.classList.remove('has-player');clearHl();ui()}
-  function go(i){if(i<0||i>=SECS.length)return;si=i;qi=0;finished=false;playing=true;token++;synth.cancel();enter();setTimeout(say,80)}
-  function toggle(){if(pl.hidden)start(0);else if(playing)pause();else resume()}
-  [b1,b2].forEach(function(b){if(b)b.addEventListener('click',toggle)});
-  plplay.addEventListener('click',function(){if(playing)pause();else resume()});
-  plprev.addEventListener('click',function(){go(Math.max(0,si-1))});
-  plnext.addEventListener('click',function(){if(si+1<SECS.length)go(si+1)});
-  plstop.addEventListener('click',stop);
-  plspeed.addEventListener('change',function(){rate=+plspeed.value;store('pm-rate',plspeed.value);if(playing)again()});
-  plvoice.addEventListener('change',function(){voice=voices[+plvoice.value]||null;if(voice)store('pm-voice',voice.name);if(playing)again()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pl.hidden)stop()});
-  window.addEventListener('pagehide',function(){synth.cancel()});
-  ui();
+  PMListen.init({sections:SECS,buttons:[b1,b2],region:'Audio player for this profile',label:{el:document.querySelector('#listen2 span'),text:'Listen to my profile (about {min} min)'}});
 })();
 </script>
 
