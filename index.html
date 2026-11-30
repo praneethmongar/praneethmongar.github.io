@@ -341,7 +341,7 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
       <div class="chips">
         <span class="chip">Azure Data Factory</span><span class="chip">Snowflake</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Data Vault</span><span class="chip">Azure DevOps</span>
       </div>
-      <div class="cta"><a class="li-btn" href="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-hero">Download resume (PDF)</a><a class="ghost" href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener">LinkedIn profile</a><button class="ghost" id="listen2" type="button" aria-pressed="false"><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span>Listen to my profile</span></button></div>
+      <div class="cta"><a class="li-btn" href="Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-hero">Download resume (PDF)</a><a class="ghost" href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener">LinkedIn profile</a><button class="ghost" id="listen2" type="button" aria-pressed="false"><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span>Listen to my profile</span></button></div>
     </div>
     <div class="query" aria-label="Profile summary shown as a query result">
       <div class="query-bar"><span class="kw">SELECT</span> * <span class="kw">FROM</span> engineer;</div>
@@ -371,7 +371,7 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
     <div class="snap" id="snapshot"></div>
     <div class="start">
       <div><b>Recruiters and hiring managers</b><p>Roles, results and the tools I use day to day.</p>
-        <div class="acts"><a href="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-start">Resume (PDF)</a><button type="button" data-go="exp-h">Experience</button><button type="button" data-go="skills-h">Skills</button></div></div>
+        <div class="acts"><a href="Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-start">Resume (PDF)</a><button type="button" data-go="exp-h">Experience</button><button type="button" data-go="skills-h">Skills</button></div></div>
       <div><b>Business and data teams</b><p>How I take legacy data to the cloud without losing trust in the numbers.</p>
         <div class="acts"><button type="button" data-go="proj-h">Case studies</button><button type="button" data-go="contact-h">Contact</button></div></div>
       <div><b>Engineers and experts</b><p>The Data Vault model, delivery patterns and lessons from production.</p>
@@ -522,7 +522,7 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
     <div class="contact">
       <span class="email" id="email">praneethmongar@gmail.com</span>
       <button class="btn" id="copy" type="button" data-track="copy-email">Copy email</button>
-      <a class="ghost" href="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-contact">Download resume (PDF)</a>
+      <a class="ghost" href="Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-contact">Download resume (PDF)</a>
       <a class="li-btn" href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="linkedin-contact">View my LinkedIn profile</a>
       <span>Hyderabad, India</span>
     </div>
@@ -690,7 +690,7 @@ function applyFilter(){
 [].forEach.call(document.querySelectorAll('[data-skill]'),function(c){
   c.addEventListener('click',function(){
     var k=c.getAttribute('data-skill');
-    if(sel[k]){delete sel[k];c.setAttribute('aria-pressed','false')}else{sel[k]=1;c.setAttribute('aria-pressed','true')}
+    if(sel[k])delete sel[k];else sel[k]=1;[].forEach.call(document.querySelectorAll('[data-skill]'),function(o){if(o.getAttribute('data-skill')===k)o.setAttribute('aria-pressed',sel[k]?'true':'false')});
     applyFilter();
   });
 });

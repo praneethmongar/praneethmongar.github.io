@@ -89,7 +89,9 @@ window.SITE = {
   }
   function device() {
     var w = Math.min(screen.width, screen.height);
-    return w < 600 ? 'mobile' : w < 900 ? 'tablet' : 'desktop';
+    var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    if (!touch) return 'desktop'; // mouse or trackpad: laptops and PCs
+    return w < 600 ? 'mobile' : 'tablet';
   }
   var known = {}; // values we already learned from a hit
   function track() {
@@ -177,8 +179,8 @@ window.SITE = {
         '</div>' +
         '<nav class="sf-links" aria-label="Footer">' +
           '<a href="/">Portfolio</a><a href="/blog/">Blog</a><a href="/community.html">Community</a><a href="/privacy.html">Privacy</a><a href="/rss.html">RSS</a>' +
-          '<a href="/Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-footer">Resume</a>' +
-          '<span class="sf-copy">© ' + y + ' Praneeth Mongar · <a href="#top" class="sf-up">Back to top ↑</a></span>' +
+          '<a href="/Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-footer">Resume</a>' +
+          '<span class="sf-copy">© ' + y + ' Praneeth Mongar · <a href="#" class="sf-up">Back to top ↑</a></span>' +
         '</nav>' +
       '</div>';
   }
@@ -205,7 +207,7 @@ window.SITE = {
     box.innerHTML = '<div class="snap-head"><b>Quick facts for recruiters</b><span>Everything you need for a first screen</span></div>' +
       '<dl>' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' +
       '<div class="snap-acts">' +
-        '<a class="snap-main" href="/Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-snapshot">Download resume (PDF)</a>' +
+        '<a class="snap-main" href="/Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-snapshot">Download resume (PDF)</a>' +
         '<a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="linkedin-snapshot">LinkedIn</a>' +
         '<a href="mailto:praneethmongar@gmail.com?subject=Opportunity%20for%20Praneeth%20Mongar" data-track="email-snapshot">Email me</a>' +
       '</div>';
