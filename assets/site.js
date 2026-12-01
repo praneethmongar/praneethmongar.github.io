@@ -302,7 +302,7 @@ window.SITE = {
   // 6. Blog posts: reading progress, "On this page" contents and an author card beside the article on wide screens
   function postExtras() {
     var art = document.querySelector('article[data-listen-article]');
-    if (!art) return;
+    if (!art || location.pathname.indexOf('/blog/') !== 0) return;
     var bar = document.createElement('div'); bar.className = 'rprog'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
     document.body.appendChild(bar);
     var heads = [].slice.call(art.querySelectorAll(':scope > h2'));
@@ -360,8 +360,28 @@ window.SITE = {
     });
   }
 
+  // 9. Read aloud on every page with an article. New pages and posts get it automatically.
+  //    Opt out with data-no-listen on <article>. Pages that already have Listen buttons are left alone.
+  function autoListen() {
+    var art = document.querySelector('main article');
+    if (!art || art.hasAttribute('data-no-listen') || document.querySelector('[data-listen], #listen')) return;
+    var disp = document.getElementById('display');
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'themebtn'; btn.hidden = true;
+    btn.setAttribute('data-listen', ''); btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('data-track', 'listen-' + (keyFor(location.pathname).replace(/^page-/, '') || 'page'));
+    btn.innerHTML = '<svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen';
+    if (disp) {
+      var box = disp.parentNode;
+      if (!box.classList.contains('tb-tools') && !box.classList.contains('tools')) { box = document.createElement('div'); box.className = 'tb-tools'; disp.parentNode.insertBefore(box, disp); box.appendChild(disp); }
+      box.insertBefore(btn, disp);
+    } else return;
+    art.setAttribute('data-listen-article', '');
+    if (!window.PMListen) { var sc = document.createElement('script'); sc.src = '/assets/listen.js'; document.head.appendChild(sc); }
+  }
+
   function start() {
-    display(); series(); postExtras(); copyFeed();
+    autoListen(); display(); series(); postExtras(); copyFeed();
     snapshot();
     footer(); forms(); track().then(fillCounters);
     var up = document.querySelector('.sf-up');

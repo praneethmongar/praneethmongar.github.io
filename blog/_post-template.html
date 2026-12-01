@@ -1,0 +1,357 @@
+<!doctype html>
+<!--
+  NEW BLOG POST TEMPLATE (this file starts with "_" so GitHub Pages does not publish it)
+
+  1. Copy this file and rename it, e.g. blog/my-new-post.html (lowercase, hyphens).
+  2. Replace every "REPLACE" below: title, description, canonical/og URL, date, label, headline, sections.
+  3. Write sections as <h2> headings with <p>, <ul>, <ol>, <pre><code> and <figure> inside <article>.
+     Read aloud, "On this page", progress bar, author card, Display settings and footer appear automatically.
+     Read aloud skips anything with data-listen-skip and stops at the <hr> before the author box.
+  4. Add the post at the top of "posts" in assets/site.js (path, title, date, dateLabel, mins, tags, summary).
+     If it is part of a series, also add series/part and fill the part's path in "series".
+  5. Add an <item> to feed.xml and a <url> to sitemap.xml.
+  6. Confidentiality: no client names, client code, project names or internal numbers. Keep examples illustrative.
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="/assets/prefs.js"></script>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<title>REPLACE post title | Praneeth Mongar</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="REPLACE one-sentence summary (under 160 characters).">
+<link rel="canonical" href="https://praneethmongar.github.io/blog/REPLACE-file-name.html">
+<meta property="og:title" content="REPLACE post title">
+<meta property="og:description" content="REPLACE one-sentence summary">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://praneethmongar.github.io/blog/REPLACE-file-name.html">
+<meta property="og:image" content="https://praneethmongar.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://praneethmongar.github.io/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"REPLACE post title","description":"REPLACE summary","author":{"@type":"Person","name":"Praneeth Mongar","url":"https://praneethmongar.github.io/"},"datePublished":"REPLACE-YYYY-MM-DD","image":"https://praneethmongar.github.io/og-image.png"}</script>
+<style>
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --fg:#14202B; --muted:#526270; --line:#D5DCE2;
+  --accent:#0A6C8C; --accent-soft:#DDEFF5; --hub:#0A6C8C; --link:#B45309; --sat:#4D7C0F;
+  --code-bg:#0F1B24; --code-fg:#E6EDF2; --code-cm:#8FA3B2; --code-kw:#7FD6EE; --code-str:#F0C987;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F161C; --surface:#17212A; --fg:#E6EDF2; --muted:#93A3B0; --line:#2A3946;
+  --accent:#5BC0DE; --accent-soft:#143342; --hub:#5BC0DE; --link:#F0B35A; --sat:#9AD35A;
+  --code-bg:#0A1117;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F161C; --surface:#17212A; --fg:#E6EDF2; --muted:#93A3B0; --line:#2A3946;
+  --accent:#5BC0DE; --accent-soft:#143342; --hub:#5BC0DE; --link:#F0B35A; --sat:#9AD35A;
+  --code-bg:#0A1117;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);box-shadow:0 1px 0 var(--line);padding-block:10px}
+.topbar .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.back{font-size:.92rem;text-decoration:none;font-weight:500}
+.themebtn{font:inherit;font-size:.85rem;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+article{max-width:720px;margin:0 auto;padding-block:40px 72px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5.6vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.55rem;font-weight:700;letter-spacing:-.01em;margin-top:48px;margin-bottom:12px}
+h3{font-size:1.15rem;margin-top:28px;margin-bottom:8px}
+p{margin:0 0 18px}
+.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.92rem;margin:18px 0 28px}
+.lead{font-size:1.2rem;color:var(--fg)}
+.tldr{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px;margin:28px 0}
+.tldr ol{margin:8px 0 0;padding-left:22px}
+.tldr li{margin-bottom:4px}
+.callout{background:var(--accent-soft);border-radius:10px;padding:16px 18px;margin:24px 0}
+.callout p:last-child{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.steps{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:s}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.9rem;line-height:1.4;counter-increment:s;min-width:0}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:600;font-size:.85rem;margin-bottom:6px}
+.steps b{display:block;font-family:var(--display);font-size:1rem}
+@media (max-width:640px){.steps{grid-template-columns:1fr 1fr}.steps li:last-child{grid-column:1/-1}}
+pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.6;margin:20px 0}
+code{font-family:var(--mono);font-size:.9em}
+p code,li code{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.cm{color:var(--code-cm)} .kw{color:var(--code-kw)} .st{color:var(--code-str)}
+ul.plain{padding-left:22px} ul.plain li{margin-bottom:6px}
+hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
+.author{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.author h3{margin:0}
+.author p{margin:0;color:var(--muted)}
+.disclaimer{font-size:.85rem;color:var(--muted);margin-top:18px}
+.topnote{font-size:.88rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-left:4px solid #D9A91C;border-radius:8px;padding:10px 14px;margin:-8px 0 28px}
+.map{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:.95rem}
+.map th,.map td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.map th{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.map td:first-child{color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.author .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-weight:500}
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/listen.js" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Praneeth Mongar's blog" href="/feed.xml">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="back" href="../">← Praneeth Mongar</a>
+  <div class="tb-tools"><button class="themebtn" type="button" data-listen data-track="listen-post-top" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button></div>
+</div></header>
+
+<main id="main"><article data-listen-article>
+  <span class="label">Blog · REPLACE tag · REPLACE tag</span>
+  <h1 style="margin-top:10px">REPLACE post headline</h1>
+  <div class="meta"><span>Praneeth Mongar</span><span>REPLACE Month YYYY</span><span>REPLACE N min read</span></div>
+  <p style="margin:-12px 0 22px" data-listen-skip><button class="listen-cta" type="button" data-listen data-track="listen-post" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span data-listen-label>Listen to this post</span></button></p>
+  <p class="topnote"><b>Personal blog.</b> Views are my own. Examples and code are simplified and illustrative, with no client details. <a href="#disclaimer">Full disclaimer</a></p>
+  <!-- Part of a series? Keep the next line and set the series id from assets/site.js. Otherwise delete it. -->
+  <div data-series="big-data-to-snowflake" data-listen-skip></div>
+
+  <p class="lead">REPLACE: one or two sentences that tell the reader what they will get.</p>
+
+  <h2>REPLACE first section heading</h2>
+  <p>REPLACE paragraph.</p>
+
+  <h2>REPLACE second section heading</h2>
+  <p>REPLACE paragraph.</p>
+  <ul class="plain">
+    <li><b>REPLACE point.</b> REPLACE explanation.</li>
+  </ul>
+
+  <h2>REPLACE key takeaways</h2>
+  <ol class="steps">
+    <li><b>REPLACE</b>REPLACE short line.</li>
+    <li><b>REPLACE</b>REPLACE short line.</li>
+    <li><b>REPLACE</b>REPLACE short line.</li>
+  </ol>
+
+  <div class="callout" style="margin-top:40px" data-listen-skip><p>New posts are shared on <a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="post-follow-linkedin">LinkedIn</a>, or you can <a href="/rss.html">follow by RSS</a>. Got a question? <a href="mailto:praneethmongar@gmail.com">Email me</a>.</p></div>
+
+  <hr> before the author box.
+  4. Add the post at the top of "posts" in assets/site.js (path, title, date, dateLabel, mins, tags, summary).
+     If it is part of a series, also add series/part and fill the part's path in "series".
+  5. Add an <item> to feed.xml and a <url> to sitemap.xml.
+  6. Confidentiality: no client names, client code, project names or internal numbers. Keep examples illustrative.
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/prefs.js"></script>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<title>REPLACE post title | Praneeth Mongar</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="REPLACE one-sentence summary (under 160 characters).">
+<link rel="canonical" href="https://praneethmongar.github.io/blog/REPLACE-file-name.html">
+<meta property="og:title" content="REPLACE post title">
+<meta property="og:description" content="REPLACE one-sentence summary">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://praneethmongar.github.io/blog/REPLACE-file-name.html">
+<meta property="og:image" content="https://praneethmongar.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://praneethmongar.github.io/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"REPLACE post title","description":"REPLACE summary","author":{"@type":"Person","name":"Praneeth Mongar","url":"https://praneethmongar.github.io/"},"datePublished":"REPLACE-YYYY-MM-DD","image":"https://praneethmongar.github.io/og-image.png"}</script>
+<style>
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --fg:#14202B; --muted:#526270; --line:#D5DCE2;
+  --accent:#0A6C8C; --accent-soft:#DDEFF5; --hub:#0A6C8C; --link:#B45309; --sat:#4D7C0F;
+  --code-bg:#0F1B24; --code-fg:#E6EDF2; --code-cm:#8FA3B2; --code-kw:#7FD6EE; --code-str:#F0C987;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F161C; --surface:#17212A; --fg:#E6EDF2; --muted:#93A3B0; --line:#2A3946;
+  --accent:#5BC0DE; --accent-soft:#143342; --hub:#5BC0DE; --link:#F0B35A; --sat:#9AD35A;
+  --code-bg:#0A1117;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F161C; --surface:#17212A; --fg:#E6EDF2; --muted:#93A3B0; --line:#2A3946;
+  --accent:#5BC0DE; --accent-soft:#143342; --hub:#5BC0DE; --link:#F0B35A; --sat:#9AD35A;
+  --code-bg:#0A1117;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);box-shadow:0 1px 0 var(--line);padding-block:10px}
+.topbar .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.back{font-size:.92rem;text-decoration:none;font-weight:500}
+.themebtn{font:inherit;font-size:.85rem;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+article{max-width:720px;margin:0 auto;padding-block:40px 72px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5.6vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.55rem;font-weight:700;letter-spacing:-.01em;margin-top:48px;margin-bottom:12px}
+h3{font-size:1.15rem;margin-top:28px;margin-bottom:8px}
+p{margin:0 0 18px}
+.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.92rem;margin:18px 0 28px}
+.lead{font-size:1.2rem;color:var(--fg)}
+.tldr{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px;margin:28px 0}
+.tldr ol{margin:8px 0 0;padding-left:22px}
+.tldr li{margin-bottom:4px}
+.callout{background:var(--accent-soft);border-radius:10px;padding:16px 18px;margin:24px 0}
+.callout p:last-child{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.steps{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:s}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.9rem;line-height:1.4;counter-increment:s;min-width:0}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:600;font-size:.85rem;margin-bottom:6px}
+.steps b{display:block;font-family:var(--display);font-size:1rem}
+@media (max-width:640px){.steps{grid-template-columns:1fr 1fr}.steps li:last-child{grid-column:1/-1}}
+pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.6;margin:20px 0}
+code{font-family:var(--mono);font-size:.9em}
+p code,li code{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.cm{color:var(--code-cm)} .kw{color:var(--code-kw)} .st{color:var(--code-str)}
+ul.plain{padding-left:22px} ul.plain li{margin-bottom:6px}
+hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
+.author{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.author h3{margin:0}
+.author p{margin:0;color:var(--muted)}
+.disclaimer{font-size:.85rem;color:var(--muted);margin-top:18px}
+.topnote{font-size:.88rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-left:4px solid #D9A91C;border-radius:8px;padding:10px 14px;margin:-8px 0 28px}
+.map{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:.95rem}
+.map th,.map td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.map th{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.map td:first-child{color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.author .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-weight:500}
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/listen.js" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Praneeth Mongar's blog" href="/feed.xml">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="back" href="../">← Praneeth Mongar</a>
+  <div class="tb-tools"><button class="themebtn" type="button" data-listen data-track="listen-post-top" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button></div>
+</div></header>
+
+<main id="main"><article data-listen-article>
+  <span class="label">Blog · Career · Big Data · Snowflake</span>
+  <h1 style="margin-top:10px">From Hadoop to Snowflake: the tools changed, the questions didn't</h1>
+  <div class="meta"><span>Praneeth Mongar</span><span>December 2026</span><span>7 min read</span></div>
+  <p style="margin:-12px 0 22px" data-listen-skip><button class="listen-cta" type="button" data-listen data-track="listen-post" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span data-listen-label>Listen to this post</span></button></p>
+  <p class="topnote"><b>Personal blog.</b> Views are my own. Examples and code are simplified and illustrative, with no client details. <a href="#disclaimer">Full disclaimer</a></p>
+  <div data-series="big-data-to-snowflake" data-listen-skip></div>
+
+  <p class="lead">In my first months at work I learned to move data the big data way: Hadoop, Hive, Spark and Scala. A few months later I was writing SQL in Snowflake, and most of those tools were no longer on my screen. A change like that can feel like starting over. It isn't.</p>
+
+  <p>This is the first part of a series about my journey from big data foundations to cloud data engineering. Each part covers one stage of that journey and one lesson that, I think, applies far beyond data: to a new project, a new team, a new tool, or a new job.</p>
+
+  <h2>Where I started</h2>
+  <p>I joined Infosys as a trainee in Mysore in October 2022. The training was intensive: SQL, Python, Scala, Apache Spark, Hadoop and MongoDB, followed by project simulations where we built ETL scripts and transformation pipelines.</p>
+  <p>Big data tools teach you a particular way of thinking. Data is too large for one machine, so you split it across many. You move the work to where the data lives, not the other way round. You think about files, partitions and how much data each step has to read. And you spend real effort on the machinery itself: clusters, memory, jobs that fail halfway.</p>
+  <p>In March 2023 I moved into a Snowflake developer role. Same goal, getting data from source systems into a shape the business can trust, but a very different platform.</p>
+
+  <h2>What changed when I moved to Snowflake</h2>
+  <p>The biggest shift was how much of the machinery simply disappeared. In Snowflake, storage and compute are separate. You don't manage a cluster; you pick a virtual warehouse size, run your SQL, and the warehouse can suspend itself when it isn't needed. Data is stored in micro-partitions that the platform manages for you.</p>
+  <p>Here is a task every data engineer meets sooner or later: keep only the latest version of each customer record. This is how it typically looks in Spark with Scala:</p>
+<pre><code><span class="cm">// Spark (Scala): keep the latest row per customer</span>
+<span class="kw">val</span> w = Window.partitionBy(<span class="st">"customer_id"</span>).orderBy(col(<span class="st">"updated_at"</span>).desc)
+<span class="kw">val</span> latest = customers
+  .withColumn(<span class="st">"rn"</span>, row_number().over(w))
+  .filter(col(<span class="st">"rn"</span>) === 1)
+  .drop(<span class="st">"rn"</span>)
+latest.write.mode(<span class="st">"overwrite"</span>).parquet(<span class="st">"/data/curated/customers"</span>)</code></pre>
+  <p>And this is the same idea in Snowflake SQL:</p>
+<pre><code><span class="cm">-- Snowflake: keep the latest row per customer</span>
+<span class="kw">CREATE OR REPLACE TABLE</span> curated.customers <span class="kw">AS</span>
+<span class="kw">SELECT</span> *
+<span class="kw">FROM</span> raw.customers
+<span class="kw">QUALIFY ROW_NUMBER() OVER</span> (<span class="kw">PARTITION BY</span> customer_id <span class="kw">ORDER BY</span> updated_at <span class="kw">DESC</span>) = 1;</code></pre>
+  <p>Look closely and the logic is identical: group by the key, order by time, keep the first row. The syntax and the platform changed. The question being asked of the data did not. Once you see that, a new platform stops feeling like starting from zero.</p>
+
+  <h2>A map from big data ideas to Snowflake</h2>
+  <p>If you're making the same move, this rough map helps. It isn't one-to-one, but it shows where your existing knowledge lands:</p>
+  <div class="tablewrap"><table class="map">
+    <thead><tr><th>Big data idea</th><th>Closest idea in Snowflake</th></tr></thead>
+    <tbody>
+      <tr><td>A cluster you size and look after</td><td>A virtual warehouse you pick a size for, which can suspend when idle</td></tr>
+      <tr><td>Files and partitions you lay out yourself</td><td>Micro-partitions managed by the platform, with clustering keys for very large tables</td></tr>
+      <tr><td>Partition pruning in Hive or Spark</td><td>Pruning of micro-partitions when your filters match how data is stored</td></tr>
+      <tr><td>Spark jobs in Scala or Python</td><td>SQL and stored procedures, or Snowpark for Python, Java and Scala</td></tr>
+      <tr><td>Paying for machines that are running</td><td>Paying for warehouse time, so idle and oversized warehouses cost money</td></tr>
+    </tbody>
+  </table></div>
+  <p>The last row is the one people miss. Cost doesn't disappear in the cloud. It moves from hardware you can see to warehouse time you have to watch.</p>
+
+  <h2>What carried over</h2>
+  <ul class="plain">
+    <li><b>Thinking in sets.</b> Spark DataFrames and SQL both reward you for describing what you want, not looping row by row.</li>
+    <li><b>Respect for data volume.</b> Knowing that every step reads data, and reading less is faster, still guides how I write and tune SQL on large Snowflake tables.</li>
+    <li><b>Checking the data, not trusting it.</b> Counting rows, keys and nulls is the same habit on any platform. Later it became a Python validation framework that cut our QA effort by 30%.</li>
+    <li><b>Scala itself.</b> Even the language isn't wasted: Snowpark lets you run Scala, Java and Python inside Snowflake.</li>
+  </ul>
+
+  <h2>What I had to unlearn</h2>
+  <p>Some habits that are useful with big data tools get in the way on a managed platform:</p>
+  <ul class="plain">
+    <li><b>"More control is better."</b> On a managed platform, the simplest SQL that answers the question is usually the best. Clever workarounds age badly.</li>
+    <li><b>"Performance is my job alone."</b> Much of it is the platform's job now. Mine is to write queries that let it do that job, and to size warehouses sensibly.</li>
+    <li><b>"Tools define my role."</b> They don't. The job was always to deliver data people can trust. The tools are just the current way to do it.</li>
+  </ul>
+
+  <h2>Five habits for adapting to any change</h2>
+  <p>This is the part I'd want any fresher, or any experienced engineer facing a new platform, to take away. None of it is specific to Snowflake:</p>
+  <ol class="steps">
+    <li><b>Find the concept</b>Under every new tool is an old idea. Look for it first.</li>
+    <li><b>Keep, then drop</b>Decide on purpose what transfers and what to unlearn.</li>
+    <li><b>Ask early</b>Being a beginner for a week is cheaper than pretending for a month.</li>
+    <li><b>Use your past as a lens</b>Old experience helps you see. It shouldn't be a label.</li>
+    <li><b>Write it down</b>Notes turn a confusing month into a reusable playbook.</li>
+  </ol>
+  <p>These habits helped again later, when I moved from Snowflake development to building Azure Data Factory pipelines for a legacy-to-ERP migration. Different tools again, same questions again: where does the data come from, what does the business need, and how do we know it's right?</p>
+
+  <h2>What's next in this series</h2>
+  <p>Part 2 is already up: how I loaded more than 17 ERP systems into one Data Vault 2.0 model on Snowflake, and the five lessons that made the 17th system easier than the first. After that, I'll write about migrating legacy SAS workflows, orchestration with Azure Data Factory, and what I'm learning next.</p>
+  <p>If you're a student or fresher worried that you're learning the "wrong" tool: you probably aren't. Learn it deeply enough to understand the idea underneath, and that idea will come with you.</p>
+
+  <div class="callout" style="margin-top:40px" data-listen-skip><p><b>Next up:</b> <a href="/blog/17-erp-systems-one-data-vault.html">Part 2: 17 ERP systems, one Data Vault</a>. New parts are shared on <a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="post-follow-linkedin">LinkedIn</a>, or you can <a href="/rss.html">follow by RSS</a>. Got a question? <a href="mailto:praneethmongar@gmail.com?subject=Question%20about%20your%20Big%20Data%20to%20Snowflake%20post">Email me</a>.</p></div>
+
+  <hr>
+  <div class="author">
+    <span class="label">About the author</span>
+    <h3>Praneeth Mongar</h3>
+    <p>Data engineer at Infosys, Hyderabad, with 4+ years across Snowflake, Azure Data Factory, SQL and Python, mostly on supply chain and legacy-to-cloud migrations.</p>
+    <div class="links">
+      <a href="../">Portfolio</a>
+      <a href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="post-linkedin">LinkedIn</a>
+      <a href="mailto:praneethmongar@gmail.com">Email</a>
+    </div>
+  </div>
+  <p class="disclaimer" id="disclaimer">Views are my own and not those of my employer or any client. All examples, code, table names and numbers in sample data are simplified and illustrative. No client names, client code or confidential information are shared.</p>
+</article></main>
+
+<footer id="site-footer"></footer>
+</body>
+</html>

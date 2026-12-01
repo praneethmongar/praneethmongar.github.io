@@ -16,15 +16,16 @@
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
+<script src="/assets/listen.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="in">
   <a class="back" href="/">← Praneeth Mongar</a>
-  <button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button>
+  <div class="tb-tools"><button class="themebtn" type="button" data-listen data-track="listen-privacy" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button></div>
 </div></header>
 
-<main id="main"><article>
+<main id="main"><article data-listen-article>
   <span class="label">Privacy</span>
   <h1 style="margin-top:10px">How this site handles your data</h1>
   <p class="lead" style="margin-top:18px">Short version: I count visits anonymously so I know which posts help people. I don't know who you are, and I don't use cookies or ads.</p>

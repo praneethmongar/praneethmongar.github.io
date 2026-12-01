@@ -26,27 +26,28 @@
 .steps2{padding-left:22px} .steps2 li{margin-bottom:8px}
 </style>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/listen.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="in">
   <a class="back" href="/">← Praneeth Mongar</a>
-  <button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button>
+  <div class="tb-tools"><button class="themebtn" type="button" data-listen data-track="listen-rss" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button></div>
 </div></header>
 
-<main id="main"><article>
+<main id="main"><article data-listen-article>
   <span class="label">Follow by RSS</span>
   <h1 style="margin-top:10px">Get new posts in your reader app</h1>
   <p class="lead" style="margin-top:18px">RSS lets you follow blogs without email or social media. Add this blog to a free reader app once, and every new post shows up there automatically, next to the other blogs you follow.</p>
 
-  <div class="feed">
+  <div class="feed" data-listen-skip>
     <code id="feedurl">https://praneethmongar.github.io/feed.xml</code>
     <button type="button" id="copyfeed" data-track="rss-copy">Copy feed link</button>
   </div>
   <span class="sub-msg" id="copymsg" aria-live="polite" style="color:var(--accent);font-size:.9rem"></span>
 
   <h2>Add it in one click</h2>
-  <div class="apps">
+  <div class="apps" data-listen-skip>
     <a href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fpraneethmongar.github.io%2Ffeed.xml" target="_blank" rel="noopener" data-track="rss-feedly">Follow in Feedly</a>
     <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fpraneethmongar.github.io%2Ffeed.xml" target="_blank" rel="noopener" data-track="rss-inoreader">Follow in Inoreader</a>
   </div>
