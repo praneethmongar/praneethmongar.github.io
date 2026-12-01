@@ -9,7 +9,7 @@ window.SITE = {
   counterNamespace: 'praneethmongar.github.io',
   // Hide a public counter until it reaches this number (0 = always show)
   minCountToShow: 0,
-  lastUpdated: '2026-11-29',
+  lastUpdated: '2026-12-01',
   // Quick facts for recruiters on the homepage. Empty values stay hidden.
   recruiter: {
     role: 'Data Engineer (Senior Systems Engineer, Infosys)',
@@ -31,13 +31,37 @@ window.SITE = {
     { name: 'Email',     icon: 'email',     url: 'mailto:praneethmongar@gmail.com' }
   ],
   // Newest post first. Add one entry here each time you publish.
+  // Blog series. A part without a path shows as "coming soon".
+  series: {
+    'big-data-to-snowflake': {
+      title: 'From Big Data to Snowflake',
+      parts: [
+        { title: 'The tools changed. The questions didn\'t.', path: '/blog/big-data-to-snowflake-part-1.html' },
+        { title: '17 ERP systems, one Data Vault', path: '/blog/17-erp-systems-one-data-vault.html' },
+        { title: 'Migrating legacy SAS workflows: respect the old system', path: '' },
+        { title: 'Orchestration with Azure Data Factory', path: '' },
+        { title: 'What I am learning next', path: '' }
+      ]
+    }
+  },
   posts: [
+    {
+      path: '/blog/big-data-to-snowflake-part-1.html',
+      title: 'From Hadoop to Snowflake: the tools changed, the questions didn\'t',
+      date: '2026-12-01',
+      dateLabel: 'December 2026',
+      mins: 7,
+      series: 'big-data-to-snowflake', part: 1,
+      tags: ['Career', 'Big Data', 'Snowflake'],
+      summary: 'Part 1 of my journey from Hadoop, Hive and Spark to Snowflake: what carried over, what I had to unlearn, and five habits for adapting to any change.'
+    },
     {
       path: '/blog/17-erp-systems-one-data-vault.html',
       title: '17 ERP systems, one Data Vault: what loading them into Snowflake taught me',
       date: '2026-11-28',
       dateLabel: 'November 2026',
       mins: 8,
+      series: 'big-data-to-snowflake', part: 2,
       tags: ['Snowflake', 'Data Vault', 'Lessons'],
       summary: 'Five lessons from profiling, building, releasing and supporting 17+ supply chain ERP systems on one Data Vault 2.0 model.'
     }
@@ -178,7 +202,7 @@ window.SITE = {
           '<p>This is a personal portfolio and blog. Views are my own and not those of my employer or any client. Project descriptions are generalised, and all code, table names and sample numbers are illustrative. No client names, client code or confidential information are shared.</p>' +
         '</div>' +
         '<nav class="sf-links" aria-label="Footer">' +
-          '<a href="/">Portfolio</a><a href="/blog/">Blog</a><a href="/community.html">Community</a><a href="/privacy.html">Privacy</a><a href="/rss.html">RSS</a>' +
+          '<a href="/">Portfolio</a><a href="/blog/">Blog</a><a href="/blog/#follow">Follow</a><a href="/privacy.html">Privacy</a><a href="/rss.html">RSS</a>' +
           '<a href="/Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-footer">Resume</a>' +
           '<span class="sf-copy">© ' + y + ' Praneeth Mongar · <a href="#" class="sf-up">Back to top ↑</a></span>' +
         '</nav>' +
@@ -190,7 +214,7 @@ window.SITE = {
     [].forEach.call(document.querySelectorAll('[data-posts]'), function (box) {
       box.innerHTML = S.posts.map(function (p) {
         return '<a class="post-item" href="' + p.path + '">' +
-          '<span class="label">' + p.dateLabel + ' · ' + p.mins + ' min read</span>' +
+          '<span class="label">' + (p.series && S.series && S.series[p.series] ? 'Part ' + p.part + ' · ' + S.series[p.series].title + ' · ' : '') + p.dateLabel + ' · ' + p.mins + ' min read</span>' +
           '<b>' + p.title + '</b><span class="sum">' + p.summary + '</span>' +
           '<span class="tags">' + p.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</span></a>';
       }).join('');
@@ -213,7 +237,131 @@ window.SITE = {
       '</div>';
   }
 
+  // 5. Display settings: text size, reading width and theme, remembered in this browser only
+  var DKEY = 'pm-display';
+  function getD() { try { return JSON.parse(localStorage.getItem(DKEY) || '{}') || {}; } catch (e) { return {}; } }
+  function applyD(d) {
+    var h = document.documentElement;
+    if (d.theme === 'dark' || d.theme === 'light') h.setAttribute('data-theme', d.theme); else h.removeAttribute('data-theme');
+    if (d.text === 's' || d.text === 'l' || d.text === 'xl') h.setAttribute('data-text', d.text); else h.removeAttribute('data-text');
+    if (d.width === 'wide') h.setAttribute('data-width', 'wide'); else h.removeAttribute('data-width');
+  }
+  function setD(d) { try { localStorage.setItem(DKEY, JSON.stringify(d)); } catch (e) {} applyD(d); }
+  var DOPTS = [
+    ['text', 'Text size', [['s', 'A−', 'Small'], ['m', 'A', 'Normal'], ['l', 'A+', 'Large'], ['xl', 'A++', 'Extra large']], 'm'],
+    ['width', 'Reading width', [['normal', 'Comfortable'], ['wide', 'Wide']], 'normal'],
+    ['theme', 'Theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], 'auto']
+  ];
+  function display() {
+    var btn = document.getElementById('display');
+    if (!btn) return;
+    btn.innerHTML = '<svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 8.5 5h1L15 19M5 14h7"/><path d="M15.5 12.5a3 3 0 1 1 0 5.6M21 10v9"/></svg>Display';
+    var p = document.createElement('div');
+    p.className = 'dpanel'; p.id = 'dpanel'; p.hidden = true;
+    p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Display settings');
+    document.body.appendChild(p);
+    function render() {
+      var d = getD();
+      p.innerHTML = '<b class="dp-title">Display settings</b>' + DOPTS.map(function (o) {
+        var cur = d[o[0]] || o[3];
+        return '<div class="dp-row"><span id="dp-' + o[0] + '">' + o[1] + '</span><div class="dp-seg' + (o[0] === 'text' ? ' dp-text' : '') + '" role="group" aria-labelledby="dp-' + o[0] + '">' +
+          o[2].map(function (v) {
+            return '<button type="button" data-k="' + o[0] + '" data-v="' + v[0] + '" aria-pressed="' + (cur === v[0]) + '"' + (v[2] ? ' aria-label="' + v[2] + '" title="' + v[2] + '"' : '') + '>' + v[1] + '</button>';
+          }).join('') + '</div></div>';
+      }).join('') + '<div class="dp-foot"><button type="button" class="dp-reset" data-reset>Reset</button><span>Saved in this browser only</span></div>';
+    }
+    function place() {
+      var r = btn.getBoundingClientRect(), seen = r.bottom > 0 && r.top < window.innerHeight;
+      var vw = document.documentElement.clientWidth, w = p.offsetWidth || 330;
+      p.style.top = (seen ? Math.round(r.bottom + 8) : 12) + 'px'; // if the button has scrolled away, open at the top of the screen
+      p.style.left = Math.round(Math.min(Math.max(12, seen ? r.right - w : vw - w - 12), vw - w - 12)) + 'px'; // always fully on screen
+    }
+    function open() { render(); p.hidden = false; place(); btn.setAttribute('aria-expanded', 'true'); var f = p.querySelector('[aria-pressed="true"]'); if (f) f.focus(); }
+    function close(back) { if (p.hidden) return; p.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (back) btn.focus(); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); if (p.hidden) open(); else close(); });
+    p.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var b = e.target.closest('button'); if (!b) return;
+      var d = getD();
+      if (b.hasAttribute('data-reset')) d = {};
+      else {
+        var k = b.getAttribute('data-k'), v = b.getAttribute('data-v');
+        var def = DOPTS.filter(function (o) { return o[0] === k; })[0][3];
+        if (v === def) delete d[k]; else d[k] = v;
+      }
+      setD(d); render(); place();
+      var again = b.hasAttribute('data-reset') ? p.querySelector('[data-reset]') : p.querySelector('[data-k="' + b.getAttribute('data-k') + '"][data-v="' + b.getAttribute('data-v') + '"]');
+      if (again) again.focus();
+    });
+    document.addEventListener('click', function () { close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
+    window.addEventListener('resize', function () { if (!p.hidden) place(); });
+    window.addEventListener('scroll', function () { if (!p.hidden && !p.contains(document.activeElement)) close(); }, { passive: true });
+  }
+
+  // 6. Blog posts: reading progress, "On this page" contents and an author card beside the article on wide screens
+  function postExtras() {
+    var art = document.querySelector('article[data-listen-article]');
+    if (!art) return;
+    var bar = document.createElement('div'); bar.className = 'rprog'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
+    document.body.appendChild(bar);
+    var heads = [].slice.call(art.querySelectorAll(':scope > h2'));
+    heads.forEach(function (h, i) { if (!h.id) h.id = (h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48)) || ('section-' + i); });
+    var toc = document.createElement('nav'); toc.className = 'rail rail-l'; toc.setAttribute('aria-label', 'On this page');
+    toc.innerHTML = '<span class="label">On this page</span><ol>' + heads.map(function (h) {
+      return '<li><a href="#' + h.id + '">' + h.textContent.replace(/</g, '&lt;') + '</a></li>';
+    }).join('') + '</ol><span class="rail-pct">0% read</span>';
+    var me = document.createElement('aside'); me.className = 'rail rail-r'; me.setAttribute('aria-label', 'About the author');
+    me.innerHTML = '<img src="/images/praneeth-mongar.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">' +
+      '<b>Praneeth Mongar</b><span>Data Engineer · Snowflake · Azure Data Factory · Data Vault</span>' +
+      '<a class="rail-btn" href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="post-rail-linkedin">Follow on LinkedIn</a>' +
+      '<a href="/" data-track="post-rail-portfolio">View portfolio</a>' +
+      '<a href="/Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-post-rail">Download resume</a>';
+    document.body.appendChild(toc); document.body.appendChild(me);
+    var links = [].slice.call(toc.querySelectorAll('a')), pct = toc.querySelector('.rail-pct'), foot = document.getElementById('site-footer'), ticking = false;
+    function update() {
+      ticking = false;
+      var r = art.getBoundingClientRect(), total = Math.max(1, art.offsetHeight - window.innerHeight);
+      var v = Math.max(0, Math.min(1, -r.top / total));
+      bar.firstChild.style.width = (v * 100) + '%';
+      pct.textContent = Math.round(v * 100) + '% read';
+      var act = null; heads.forEach(function (h) { if (h.getBoundingClientRect().top < 160) act = h; });
+      links.forEach(function (a) { var on = !!act && a.getAttribute('href') === '#' + act.id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      var hide = foot && foot.getBoundingClientRect().top < window.innerHeight - 40;
+      toc.classList.toggle('off', !!hide); me.classList.toggle('off', !!hide);
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // 7. Series box on posts that belong to a series
+  function series() {
+    [].forEach.call(document.querySelectorAll('[data-series]'), function (box) {
+      var s = S.series && S.series[box.getAttribute('data-series')];
+      if (!s) return;
+      var here = location.pathname;
+      box.classList.add('series');
+      box.innerHTML = '<span class="label">Series · ' + s.title + '</span><ol>' + s.parts.map(function (p, i) {
+        var cur = p.path === here;
+        var body = cur ? '<b>' + p.title + '</b><em>You are here</em>' : (p.path ? '<a href="' + p.path + '">' + p.title + '</a>' : '<span class="soon">' + p.title + '</span><em>Coming soon</em>');
+        return '<li' + (cur ? ' aria-current="page"' : '') + '><span class="sn">Part ' + (i + 1) + '</span>' + body + '</li>';
+      }).join('') + '</ol>';
+    });
+  }
+
+  // 8. "Copy feed link" on the RSS page
+  function copyFeed() {
+    var b = document.getElementById('copyfeed'); if (!b) return;
+    b.addEventListener('click', function () {
+      var u = document.getElementById('feedurl').textContent, m = document.getElementById('copymsg');
+      function fail() { m.textContent = 'Select the link above and copy it.'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { m.textContent = 'Copied. Paste it into your reader app.'; }, fail); else fail();
+    });
+  }
+
   function start() {
+    display(); series(); postExtras(); copyFeed();
     snapshot();
     footer(); forms(); track().then(fillCounters);
     var up = document.querySelector('.sf-up');

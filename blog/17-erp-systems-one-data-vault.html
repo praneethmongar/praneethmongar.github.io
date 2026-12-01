@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/prefs.js"></script>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <title>17 ERP Systems, One Data Vault | Praneeth Mongar</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -18,7 +21,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://praneethmongar.github.io/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"17 ERP systems, one Data Vault: what loading them into Snowflake taught me","author":{"@type":"Person","name":"Praneeth Mongar","url":"https://praneethmongar.github.io/"},"datePublished":"2026-11-28","image":"https://praneethmongar.github.io/og-image.png","mainEntityOfPage":"https://praneethmongar.github.io/blog/17-erp-systems-one-data-vault.html"}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
   --bg:#F3F5F7; --surface:#FFFFFF; --fg:#14202B; --muted:#526270; --line:#D5DCE2;
@@ -40,7 +42,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.7;
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.7;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -92,7 +94,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="in">
   <a class="back" href="../">← Praneeth Mongar</a>
-  <div class="tb-tools"><button class="themebtn" type="button" data-listen data-track="listen-post-top" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="theme" type="button">Theme: auto</button></div>
+  <div class="tb-tools"><button class="themebtn" type="button" data-listen data-track="listen-post-top" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button></div>
 </div></header>
 
 <main id="main"><article data-listen-article>
@@ -101,6 +103,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
   <div class="meta"><span>Praneeth Mongar</span><span>November 2026</span><span>8 min read</span></div>
   <p style="margin:-12px 0 22px" data-listen-skip><button class="listen-cta" type="button" data-listen data-track="listen-post" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span data-listen-label>Listen to this post</span></button></p>
   <p class="topnote"><b>Personal blog.</b> Views are my own. Examples and code are simplified and illustrative, with no client details. <a href="#disclaimer">Full disclaimer</a></p>
+  <div data-series="big-data-to-snowflake" data-listen-skip></div>
 
   <p class="lead">The 17th ERP system was much easier than the first. Not because the data got simpler, but because I stopped treating every system as a new problem and started following the same steps every time.</p>
 
@@ -270,13 +273,5 @@ CHECKS = {
 </article></main>
 
 <footer id="site-footer"></footer>
-<script>
-var themes=['auto','dark','light'], ti=0;
-document.getElementById('theme').addEventListener('click',function(){
-  ti=(ti+1)%3; var t=themes[ti];
-  if(t==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',t);
-  this.textContent='Theme: '+t;
-});
-</script>
 </body>
 </html>
