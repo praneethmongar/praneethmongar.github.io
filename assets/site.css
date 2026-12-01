@@ -167,3 +167,20 @@ article[data-listen-article] h2{scroll-margin-top:84px}
 /* ---------- Large monitors (QHD / 4K): scale up gently ---------- */
 @media (min-width:2000px){html:not([data-text]){font-size:112.5%}}
 @media (min-width:2400px){html:not([data-text]){font-size:125%}}
+
+/* ---------- Share buttons and discussion (blog posts) ---------- */
+.sharebar{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:36px 0 8px}
+.sharebar h2{font-size:1.2rem;margin:0 0 4px}
+.sharebar p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a,.share-row button{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.92rem;font-weight:500;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;cursor:pointer;min-height:40px}
+.share-row a:hover,.share-row button:hover{border-color:var(--accent);color:var(--accent)}
+.share-msg{margin:8px 0 0!important;color:var(--accent)!important;font-size:.88rem!important;min-height:1em}
+.comments{max-width:720px;margin:28px auto 0;padding:0 0 8px}
+html[data-width="wide"] .comments{max-width:880px}
+.comments h2{font-size:1.3rem;margin:0 0 6px}
+.comments>p{color:var(--muted);margin:0 0 12px}
+.comments .ways{display:flex;flex-wrap:wrap;gap:10px}
+.comments .ways a{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 14px;text-decoration:none;font-weight:500;font-size:.95rem;color:var(--fg)}
+.comments .ways a.primary{background:var(--accent);color:var(--accent-fg,var(--bg));border-color:var(--accent)}
+@media (max-width:520px){.share-row a span,.share-row button span{font-size:.88rem}}

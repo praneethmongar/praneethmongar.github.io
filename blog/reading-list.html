@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/prefs.js"></script>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<title>Reading list: data engineering blogs | Praneeth Mongar</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Data engineering blogs and newsletters worth following: Snowflake, Data Vault, pipelines and careers. Checked December 2026.">
+<link rel="canonical" href="https://praneethmongar.github.io/blog/reading-list.html">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script src="/assets/listen.js" defer></script>
+<style>
+.rl{list-style:none;padding:0;margin:12px 0 8px;display:flex;flex-direction:column;gap:10px}
+.rl li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.rl a{font-size:1.05rem}
+.rl .who{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+.rl p{margin:6px 0 0;font-size:.95rem}
+.rsteps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0;margin:16px 0}
+.rsteps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:.92rem;line-height:1.45}
+.rsteps li::before{content:counter(s);display:block;font-family:var(--mono);color:var(--accent);font-size:.8rem;margin-bottom:6px}
+.rsteps b{display:block;margin-bottom:4px}
+@media (max-width:640px){.rsteps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="back" href="/">← Praneeth Mongar</a>
+  <div class="tb-tools"><button class="themebtn" type="button" data-listen data-track="listen-reading-list" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button></div>
+</div></header>
+
+<main id="main"><article data-listen-article>
+  <span class="label">Blog · Reading list</span>
+  <h1 style="margin-top:10px">Blogs I learn from</h1>
+  <p class="lead" style="margin-top:18px">New to data engineering blogs? These are worth following. They are written by working engineers, they are active, and together they cover Snowflake, Data Vault, pipelines and careers.</p>
+
+  <h2>Snowflake and Data Vault</h2>
+  <ul class="rl">
+    <li><a href="https://www.snowflake.com/en/engineering-blog/" target="_blank" rel="noopener" data-track="read-snowflake-eng"><b>Snowflake Engineering Blog</b></a><span class="who">Snowflake engineers</span><p>How Snowflake features are designed and built, straight from the people who build them.</p></li>
+    <li><a href="https://www.snowflake.com/en/blog/authors/patrick-cuba/" target="_blank" rel="noopener" data-track="read-patrick-cuba"><b>Data Vault Techniques on Snowflake</b></a><span class="who">Patrick Cuba, Snowflake</span><p>A long-running series of practical Data Vault patterns on Snowflake, such as dynamic tables and immutable stores.</p></li>
+  </ul>
+
+  <h2>Pipelines, fundamentals and careers</h2>
+  <ul class="rl">
+    <li><a href="https://www.startdataengineering.com/" target="_blank" rel="noopener" data-track="read-start-de"><b>Start Data Engineering</b></a><span class="who">Joseph Machado</span><p>Clear, practical guides on pipeline design, SQL, Python, Spark, dbt and Airflow, plus career advice. A good first blog for freshers.</p></li>
+    <li><a href="https://seattledataguy.substack.com/" target="_blank" rel="noopener" data-track="read-seattle-data-guy"><b>SeattleDataGuy's Newsletter</b></a><span class="who">Ben Rogojan</span><p>Honest trade-offs between data tools and lessons from consulting with data teams.</p></li>
+    <li><a href="https://dataengineeringcentral.substack.com/" target="_blank" rel="noopener" data-track="read-de-central"><b>Data Engineering Central</b></a><span class="who">Daniel Beach</span><p>Hands-on posts that test data engineering tools and ideas in practice.</p></li>
+  </ul>
+
+  <h2>Weekly roundup</h2>
+  <ul class="rl">
+    <li><a href="https://www.dataengineeringweekly.com/" target="_blank" rel="noopener" data-track="read-de-weekly"><b>Data Engineering Weekly</b></a><span class="who">Ananth Packkildurai</span><p>A weekly digest of notable data engineering articles from across the industry. Five minutes a week keeps you current.</p></li>
+  </ul>
+
+  <h2>Data at very large scale</h2>
+  <ul class="rl">
+    <li><a href="https://www.uber.com/blog/engineering/data/" target="_blank" rel="noopener" data-track="read-uber-data"><b>Uber Engineering: Data</b></a><span class="who">Uber engineers</span><p>How Uber builds pipelines, metrics and data platforms at huge scale.</p></li>
+    <li><a href="https://engineering.fb.com/category/data-infrastructure/" target="_blank" rel="noopener" data-track="read-meta-data"><b>Engineering at Meta: Data Infrastructure</b></a><span class="who">Meta engineers</span><p>Data platforms and tools at Meta scale, from collection to analysis.</p></li>
+  </ul>
+
+  <h2>How to use this list</h2>
+  <ol class="rsteps">
+    <li><b>Pick two</b>Start with one fundamentals blog and one weekly roundup.</li>
+    <li><b>Follow them</b>Use RSS, email or LinkedIn, whichever you check anyway.</li>
+    <li><b>Read weekly</b>One post a week beats ten saved and never opened.</li>
+    <li><b>Write a note</b>Two lines on what you learned. It adds up fast.</li>
+  </ol>
+  <p class="hint" style="color:var(--muted);font-size:.92rem">I'm not affiliated with any of these. Links checked December 2026. Know a great one I missed? <a href="mailto:praneethmongar@gmail.com?subject=Reading%20list%20suggestion">Tell me</a>. And here's <a href="/blog/">my own blog</a>.</p>
+</article></main>
+
+<footer id="site-footer"></footer>
+</body>
+</html>

@@ -31,6 +31,10 @@ window.SITE = {
     { name: 'Email',     icon: 'email',     url: 'mailto:praneethmongar@gmail.com' }
   ],
   // Newest post first. Add one entry here each time you publish.
+  // Comments on blog posts (giscus, stored in GitHub Discussions). Off until repoId and categoryId are filled in.
+  // Setup: enable Discussions on your repo, install the giscus app, then copy the two IDs from https://giscus.app
+  comments: { repo: 'praneethmongar/praneethmongar.github.io', repoId: '', category: 'Blog comments', categoryId: '' },
+
   // Blog series. A part without a path shows as "coming soon".
   series: {
     'big-data-to-snowflake': {
@@ -96,12 +100,23 @@ window.SITE = {
   window.SITE.count = call; window.SITE.keyFor = keyFor; // used by the stats page
 
   // ---------- 2. Record this visit (anonymous totals only) ----------
+  // Channels you can tag with ?ref=<name> in links you share (see the stats page for ready-made links)
+  var SOURCES = ['linkedin', 'resume', 'naukri', 'github', 'google', 'instagram', 'youtube', 'whatsapp', 'email', 'x', 'devto', 'hashnode', 'medium', 'reddit', 'facebook', 'telegram', 'qr', 'search', 'share'];
+  window.SITE.sources = SOURCES;
   function source() {
     var ref = (new URLSearchParams(location.search).get('ref') || '').toLowerCase();
-    var known = ['linkedin', 'resume', 'naukri', 'github', 'google', 'instagram', 'youtube', 'whatsapp'];
-    if (known.indexOf(ref) > -1) return ref;
+    if (SOURCES.indexOf(ref) > -1) return ref;
     var r = document.referrer;
     if (!r || r.indexOf(location.host) > -1) return 'direct';
+    if (/(^|\.)t\.co\/|twitter\.com|\/\/x\.com/.test(r)) return 'x';
+    if (/dev\.to/.test(r)) return 'devto';
+    if (/hashnode/.test(r)) return 'hashnode';
+    if (/medium\.com/.test(r)) return 'medium';
+    if (/reddit/.test(r)) return 'reddit';
+    if (/facebook|fb\.com/.test(r)) return 'facebook';
+    if (/t\.me|telegram/.test(r)) return 'telegram';
+    if (/bing\.|duckduckgo|yahoo\.|ecosia|brave\.com/.test(r)) return 'search';
+    if (/mail\.|outlook/.test(r)) return 'email';
     if (/linkedin|lnkd\.in/.test(r)) return 'linkedin';
     if (/google\./.test(r)) return 'google';
     if (/github\.com/.test(r)) return 'github';
@@ -118,28 +133,43 @@ window.SITE = {
     return w < 600 ? 'mobile' : 'tablet';
   }
   var known = {}; // values we already learned from a hit
+  // Counting is off on your own devices (after you unlock the stats page), on localhost and on the stats page itself
+  function counting() { return !LOCAL && !store('localStorage', 'pm-owner') && location.pathname !== '/stats.html'; }
+  function postSlug() { var m = location.pathname.match(/^\/blog\/([A-Za-z0-9_.-]+?)(\.html)?$/); return m && m[1] !== 'index' && m[1] !== 'reading-list' && m[1].charAt(0) !== '_' ? m[1].slice(0, 48) : ''; }
+  function hitOnce(key) { // one count per browser session, for blog reading signals
+    if (!counting() || store('sessionStorage', 'pm-' + key)) return;
+    store('sessionStorage', 'pm-' + key, '1');
+    call('hit', key).catch(function () {});
+  }
+  window.SITE.postSlug = postSlug;
   function track() {
     // Opening /stats.html marks this browser as yours, so your own visits aren't counted
-    if (location.pathname === '/stats.html') store('localStorage', 'pm-owner', '1');
-    if (LOCAL || store('localStorage', 'pm-owner')) return Promise.resolve();
+    if (!counting()) return Promise.resolve();
     var jobs = [], page = keyFor(location.pathname);
     if (!store('sessionStorage', 'pm-session')) { // once per browser session
       store('sessionStorage', 'pm-session', '1');
       var returning = store('localStorage', 'pm-seen');
       store('localStorage', 'pm-seen', '1');
+      store('sessionStorage', 'pm-src', source());
       jobs.push(call('hit', 'total').then(function (v) { known.total = v; }));
-      ['src-' + source(), 'dev-' + device(), 'visitor-' + (returning ? 'returning' : 'new')].forEach(function (k) { call('hit', k).catch(function () {}); });
+      ['src-' + store('sessionStorage', 'pm-src'), 'dev-' + device(), 'visitor-' + (returning ? 'returning' : 'new')].forEach(function (k) { call('hit', k).catch(function () {}); });
     }
     if (!store('sessionStorage', 'pm-' + page)) { // once per page per session
       store('sessionStorage', 'pm-' + page, '1');
       jobs.push(call('hit', page).then(function (v) { known[page] = v; }));
+      if (postSlug()) call('hit', 'blogsrc-' + (store('sessionStorage', 'pm-src') || 'direct')).catch(function () {}); // where blog readers came from
     }
     return Promise.all(jobs.map(function (j) { return j.catch(function () {}); }));
   }
   // Clicks on anything with data-track="name" (resume downloads, LinkedIn, etc.)
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-track]');
-    if (el && !LOCAL && !store('localStorage', 'pm-owner')) call('hit', 'click-' + el.getAttribute('data-track')).catch(function () {});
+    if (!el || !counting()) return;
+    var name = el.getAttribute('data-track');
+    call('hit', 'click-' + name).catch(function () {});
+    var slug = postSlug(); // per-post signals for the blog monitor
+    if (slug && /^listen-post/.test(name)) hitOnce('listen-' + slug);
+    if (slug && /^share-/.test(name)) hitOnce('share-' + slug);
   });
 
   // ---------- 3. Show counts ----------
@@ -316,8 +346,10 @@ window.SITE = {
       '<b>Praneeth Mongar</b><span>Data Engineer · Snowflake · Azure Data Factory · Data Vault</span>' +
       '<a class="rail-btn" href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="post-rail-linkedin">Follow on LinkedIn</a>' +
       '<a href="/" data-track="post-rail-portfolio">View portfolio</a>' +
+      (document.getElementById('share') ? '<a href="#share" data-track="post-rail-share">Share this post</a>' : '') +
       '<a href="/Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-post-rail">Download resume</a>';
     document.body.appendChild(toc); document.body.appendChild(me);
+    var slug = postSlug();
     var links = [].slice.call(toc.querySelectorAll('a')), pct = toc.querySelector('.rail-pct'), foot = document.getElementById('site-footer'), ticking = false;
     function update() {
       ticking = false;
@@ -325,6 +357,8 @@ window.SITE = {
       var v = Math.max(0, Math.min(1, -r.top / total));
       bar.firstChild.style.width = (v * 100) + '%';
       pct.textContent = Math.round(v * 100) + '% read';
+      if (slug && v >= 0.5) hitOnce('read50-' + slug);  // read halfway
+      if (slug && v >= 0.9) hitOnce('read90-' + slug);  // finished
       var act = null; heads.forEach(function (h) { if (h.getBoundingClientRect().top < 160) act = h; });
       links.forEach(function (a) { var on = !!act && a.getAttribute('href') === '#' + act.id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
       var hide = foot && foot.getBoundingClientRect().top < window.innerHeight - 40;
@@ -380,8 +414,77 @@ window.SITE = {
     if (!window.PMListen) { var sc = document.createElement('script'); sc.src = '/assets/listen.js'; document.head.appendChild(sc); }
   }
 
+  // 10. Share buttons at the end of every blog post (plain links: no third-party scripts, no tracking pixels)
+  var SHARE_ICONS = {
+    linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>',
+    whatsapp: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/>',
+    x: '<path d="M4 4l16 16M20 4L4 20"/>',
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+    more: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'
+  };
+  function svg(k) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SHARE_ICONS[k] + '</svg>'; }
+  function shareBar() {
+    var art = document.querySelector('article[data-listen-article]');
+    if (!art || !postSlug()) return;
+    var base = location.origin + location.pathname, title = (document.querySelector('h1') || {}).textContent || document.title;
+    function u(ref) { return encodeURIComponent(base + '?ref=' + ref); }
+    var items = [
+      ['linkedin', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u('linkedin')],
+      ['whatsapp', 'WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(title + ' ') + u('whatsapp')],
+      ['x', 'X', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + u('x')],
+      ['email', 'Email', 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent('Thought you might find this useful: ') + u('email')]
+    ];
+    var box = document.createElement('section');
+    box.className = 'sharebar'; box.id = 'share'; box.setAttribute('aria-labelledby', 'share-h'); box.setAttribute('data-listen-skip', '');
+    box.innerHTML = '<h2 id="share-h">Found this useful? Share it</h2><p>Sharing helps someone else who is learning. It takes one tap.</p><div class="share-row">' +
+      items.map(function (i) { return '<a href="' + i[2] + '"' + (i[0] === 'email' ? '' : ' target="_blank" rel="noopener"') + ' data-track="share-' + i[0] + '">' + svg(i[0]) + '<span>' + i[1] + '</span></a>'; }).join('') +
+      '<button type="button" data-track="share-copy" data-copy>' + svg('copy') + '<span>Copy link</span></button>' +
+      (navigator.share ? '<button type="button" data-track="share-native" data-native>' + svg('more') + '<span>More…</span></button>' : '') +
+      '</div><p class="share-msg" aria-live="polite"></p>';
+    var hr = art.querySelector(':scope > hr');
+    art.insertBefore(box, hr || null);
+    var msg = box.querySelector('.share-msg');
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-copy')) {
+        var link = base + '?ref=share';
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function () { msg.textContent = 'Link copied. Paste it anywhere.'; }, function () { msg.textContent = link; });
+        else msg.textContent = link;
+      } else if (b.hasAttribute('data-native')) {
+        navigator.share({ title: title, url: base + '?ref=share' }).catch(function () {});
+      }
+    });
+  }
+
+  // 11. Comments (giscus). Shows a "discuss" box until switched on in the config above.
+  function comments() {
+    var art = document.querySelector('article[data-listen-article]');
+    if (!art || !postSlug()) return;
+    var c = S.comments || {}, on = c.repo && c.repoId && c.categoryId;
+    var box = document.createElement('section');
+    box.className = 'comments'; box.id = 'comments'; box.setAttribute('aria-labelledby', 'comments-h');
+    box.innerHTML = '<h2 id="comments-h">Discussion</h2>' + (on
+      ? '<p>Questions, corrections and your own experience are welcome. Comments use a GitHub account and are public. Please don\'t share confidential work details.</p><div class="giscus"></div>'
+      : '<p>Have a question or a different experience? I\'d like to hear it.</p><div class="ways"><a class="primary" href="https://www.linkedin.com/in/praneeth-mongar-a68138205/" target="_blank" rel="noopener" data-track="discuss-linkedin">Discuss on LinkedIn</a><a href="mailto:praneethmongar@gmail.com?subject=' + encodeURIComponent('About: ' + document.title) + '" data-track="discuss-email">Email me</a></div>');
+    art.parentNode.insertBefore(box, art.nextSibling);
+    if (!on) return;
+    function load() {
+      var t = document.documentElement.getAttribute('data-theme');
+      var sc = document.createElement('script');
+      sc.src = 'https://giscus.app/client.js'; sc.async = true; sc.crossOrigin = 'anonymous';
+      var attrs = { repo: c.repo, 'repo-id': c.repoId, category: c.category, 'category-id': c.categoryId, mapping: 'pathname', strict: '1', 'reactions-enabled': '1', 'emit-metadata': '0', 'input-position': 'top', theme: t === 'dark' ? 'dark' : t === 'light' ? 'light' : 'preferred_color_scheme', lang: 'en', loading: 'lazy' };
+      for (var k in attrs) sc.setAttribute('data-' + k, attrs[k]);
+      box.appendChild(sc);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' });
+      io.observe(box);
+    } else load();
+  }
+
   function start() {
-    autoListen(); display(); series(); postExtras(); copyFeed();
+    autoListen(); display(); series(); shareBar(); postExtras(); comments(); copyFeed();
     snapshot();
     footer(); forms(); track().then(fillCounters);
     var up = document.querySelector('.sf-up');

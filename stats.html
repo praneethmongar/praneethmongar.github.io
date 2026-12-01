@@ -30,6 +30,34 @@ article{max-width:960px}
 .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
 .status{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin-top:4px}
 .wide{grid-column:1/-1}
+.dh{font-size:1.25rem;margin:34px 0 4px}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.linkbtn{font:inherit;font-size:.88rem;background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:6px 12px;cursor:pointer}
+.hint{color:var(--muted);font-size:.92rem;margin:6px 0 0}
+.gate{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:20px;max-width:520px}
+.gate h2{font-size:1.2rem;margin:0 0 6px}
+.gate p{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.gate label{display:block;font-size:.88rem;margin:10px 0 4px}
+.gate input[type=password]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.gate .rem{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.9rem}
+.gate button.go{margin-top:14px;font:inherit;font-weight:600;background:var(--accent);color:var(--accent-fg,var(--bg));border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.gate .err{color:#c0392b;font-size:.9rem;min-height:1.2em;margin-top:8px}
+.gate pre{white-space:pre-wrap;word-break:break-all;font-size:.82rem}
+.gate ol{padding-left:20px;font-size:.92rem}
+.bm{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+.bm th,.bm td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bm th:first-child,.bm td:first-child{text-align:left;white-space:normal;min-width:200px}
+.bm th{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.bm td{font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px}
+.lk h3{font-size:1rem;margin:0 0 8px}
+.lk-row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:.88rem}
+.lk-row:first-of-type{border-top:0}
+.lk-row code{font-size:.8rem;overflow-wrap:anywhere;background:none;border:0;padding:0}
+.lk-row button{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:7px;padding:5px 10px;cursor:pointer}
+@media (max-width:640px){.lk-row{grid-template-columns:1fr auto}.lk-row code{grid-column:1/-1;grid-row:2}}
+
 @media (max-width:720px){.tiles{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}}
 </style>
 <script src="/assets/site.js" defer></script>
@@ -43,19 +71,43 @@ article{max-width:960px}
 <main id="main"><article data-no-listen>
   <span class="label">Private stats · not linked from the site</span>
   <h1 style="margin-top:10px">Site analytics</h1>
-  <p class="status" id="status">Loading…</p>
 
-  <div class="tiles">
-    <div class="tile"><div class="k">Total visits</div><div class="v" id="t-total">—</div><div class="s">one per browser session</div></div>
-    <div class="tile"><div class="k">Portfolio visits</div><div class="v" id="t-home">—</div><div class="s">homepage</div></div>
-    <div class="tile"><div class="k">Blog reads</div><div class="v" id="t-blog">—</div><div class="s">all posts</div></div>
-    <div class="tile"><div class="k">Resume downloads</div><div class="v" id="t-resume">—</div><div class="s">all resume buttons</div></div>
-    <div class="tile"><div class="k">LinkedIn clicks</div><div class="v" id="t-li">—</div><div class="s">from any page</div></div>
-    <div class="tile"><div class="k">Returning visitors</div><div class="v" id="t-ret">—</div><div class="s">share of visits</div></div>
+  <section id="gate" class="gate" aria-live="polite">
+    <p>Checking…</p>
+  </section>
+
+  <div id="dash" hidden>
+    <div class="dash-top"><p class="status" id="status">Loading…</p><button type="button" class="linkbtn" id="lockbtn">Lock this device</button></div>
+
+    <h2 class="dh">Is it reaching the right people?</h2>
+    <div class="tiles">
+      <div class="tile"><div class="k">Recruiter actions</div><div class="v" id="t-rec">—</div><div class="s">resume downloads + LinkedIn + email clicks</div></div>
+      <div class="tile"><div class="k">Per 100 visits</div><div class="v" id="t-recrate">—</div><div class="s">recruiter actions per 100 visits</div></div>
+      <div class="tile"><div class="k">Finished blog reads</div><div class="v" id="t-fin">—</div><div class="s">readers who reached the end</div></div>
+    </div>
+    <p class="hint" id="reach-note"></p>
+
+    <h2 class="dh">Blog monitor</h2>
+    <div class="tablewrap"><table class="bm" id="bm"><thead><tr><th>Post</th><th>Reads</th><th>Read halfway</th><th>Finished</th><th>Finish rate</th><th>Listened</th><th>Shared</th></tr></thead><tbody></tbody></table></div>
+    <div class="groups" id="bgroups"></div>
+
+    <h2 class="dh">Whole site</h2>
+    <div class="tiles">
+      <div class="tile"><div class="k">Total visits</div><div class="v" id="t-total">—</div><div class="s">one per browser session</div></div>
+      <div class="tile"><div class="k">Portfolio visits</div><div class="v" id="t-home">—</div><div class="s">homepage</div></div>
+      <div class="tile"><div class="k">Blog reads</div><div class="v" id="t-blog">—</div><div class="s">all posts</div></div>
+      <div class="tile"><div class="k">Resume downloads</div><div class="v" id="t-resume">—</div><div class="s">all resume buttons</div></div>
+      <div class="tile"><div class="k">LinkedIn clicks</div><div class="v" id="t-li">—</div><div class="s">from any page</div></div>
+      <div class="tile"><div class="k">Returning visitors</div><div class="v" id="t-ret">—</div><div class="s">share of visits</div></div>
+    </div>
+    <div class="groups" id="groups"></div>
+
+    <h2 class="dh" id="links-h">Your share links</h2>
+    <p class="hint">Use these links instead of the plain address. Each one tells this page where the visitor came from. Nothing about the visitor is recorded, only the channel.</p>
+    <div id="links"></div>
+
+    <p class="status" style="margin-top:24px">Counts are anonymous totals from the free Abacus counter service. Visits are counted once per browser session; ad blockers may hide some. Opening this page and unlocking it stops counting your own visits on this device.</p>
   </div>
-
-  <div class="groups" id="groups"></div>
-  <p class="status" style="margin-top:20px">Counts are anonymous totals from the free Abacus service. Visits are counted once per browser session, and ad blockers or privacy tools may block some. Bookmark this page; it isn't linked anywhere on the site and search engines are told to skip it.</p>
 </article></main>
 
 <script src="/assets/stats.js" defer></script>
