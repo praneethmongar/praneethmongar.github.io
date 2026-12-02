@@ -264,7 +264,7 @@ applyFilter();
    {t:'Experience',sel:'section[aria-labelledby="exp-h"]',say:[
     'I am a Senior Systems Engineer at Infosys in Hyderabad, since April twenty twenty five.',
     'Before that, I worked as a Systems Engineer and Snowflake Developer from March twenty twenty three to April twenty twenty five, and I joined as a trainee in Mysore in October twenty twenty two.',
-    'I hold a B Tech in Computer Science from Kamala Institute of Technology and Science, Karimnagar.']},
+    'I hold a B Tech in Computer Science and Engineering, 2018 to 2022, from Kamala Institute of Technology and Science, Karimnagar, affiliated to JNTUH. My CGPA is 6.6.']},
    {t:'Contact',sel:'section[aria-labelledby="contact-h"]',say:[
     'Thank you for listening.',
     'You can email me or find me on LinkedIn using the links at the bottom of this page, and you can download my resume as a P D F.']}

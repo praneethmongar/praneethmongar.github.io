@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>Praneeth Mongar · Data Engineering Blog</title>
   <link>https://praneethmongar.github.io/blog/</link>
   <atom:link href="https://praneethmongar.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Lessons from real data engineering projects on Snowflake, Azure Data Factory, SQL and Data Vault, explained simply.</description>
   <language>en</language>
+  <ttl>720</ttl>
+  <generator>Hand-written, GitHub Pages</generator>
   <lastBuildDate>Tue, 01 Dec 2026 12:00:00 +0530</lastBuildDate>
   <item>
     <title>From Hadoop to Snowflake: the tools changed, the questions didn't</title>
@@ -13,6 +15,9 @@
     <guid isPermaLink="true">https://praneethmongar.github.io/blog/big-data-to-snowflake-part-1.html</guid>
     <pubDate>Tue, 01 Dec 2026 12:00:00 +0530</pubDate>
     <description>Part 1 of my journey from Hadoop, Hive and Spark to Snowflake: what carried over, what I had to unlearn, and five habits for adapting to any change at work.</description>
+    <dc:creator>Praneeth Mongar</dc:creator>
+    <category>Data Engineering</category>
+    <content:encoded><![CDATA[<p>Part 1 of my journey from Hadoop, Hive and Spark to Snowflake: what carried over, what I had to unlearn, and five habits for adapting to any change at work.</p><p>Read the full post on the website.</p>]]></content:encoded>
   </item>
   <item>
     <title>17 ERP systems, one Data Vault: what loading them into Snowflake taught me</title>
@@ -20,6 +25,9 @@
     <guid isPermaLink="true">https://praneethmongar.github.io/blog/17-erp-systems-one-data-vault.html</guid>
     <pubDate>Sat, 28 Nov 2026 12:00:00 +0530</pubDate>
     <description>Five lessons from profiling, building, releasing and supporting 17+ supply chain ERP systems on one Data Vault 2.0 model on Snowflake.</description>
+    <dc:creator>Praneeth Mongar</dc:creator>
+    <category>Data Engineering</category>
+    <content:encoded><![CDATA[<p>Five lessons from profiling, building, releasing and supporting 17+ supply chain ERP systems on one Data Vault 2.0 model on Snowflake.</p><p>Read the full post on the website.</p>]]></content:encoded>
   </item>
 </channel>
 </rss>
