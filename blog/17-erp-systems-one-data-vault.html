@@ -181,7 +181,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
 
   <h2>Lesson 1: Profile the data before you build anything</h2>
   <p>As a fresher, my instinct was to start writing code as soon as I got the requirements. The most useful habit I built instead was spending the first day just asking the data simple questions.</p>
-<pre><code><span class="cm">-- First questions for any new source table</span>
+<pre data-lang="sql"><code><span class="cm">-- First questions for any new source table</span>
 <span class="kw">SELECT</span>
     <span class="kw">COUNT</span>(*)                            <span class="kw">AS</span> total_rows,
     <span class="kw">COUNT</span>(<span class="kw">DISTINCT</span> customer_id)          <span class="kw">AS</span> distinct_keys,
@@ -194,7 +194,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
 
   <h2>Lesson 2: Make every source system look the same</h2>
   <p>With 17 systems, the worst thing you can do is write 17 different styles of code. By the third or fourth ERP, I had a pattern: the same naming, the same columns, the same load procedure shape. A new system meant filling in a known shape, not inventing a new one.</p>
-<pre><code><span class="cm">-- Hub load: add only business keys we have never seen before</span>
+<pre data-lang="sql"><code><span class="cm">-- Hub load: add only business keys we have never seen before</span>
 <span class="kw">INSERT INTO</span> raw_vault.hub_customer (hub_customer_hk, customer_id, load_dts, record_source)
 <span class="kw">SELECT DISTINCT</span>
     <span class="kw">MD5</span>(<span class="kw">UPPER</span>(<span class="kw">TRIM</span>(src.customer_id))),
@@ -213,7 +213,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
   <h2>Lesson 3: Let code check the data, not people</h2>
   <p>Early on, a lot of testing meant running the same comparison queries by hand: count the rows in the source, count them in Snowflake, compare, repeat for every table. It was slow, and slow checks get skipped.</p>
   <p>So I built a Python validation framework that ran the same checks automatically on both sides and reported pass or fail. It cut our QA effort by about 30%. The core idea fits in a few lines:</p>
-<pre><code><span class="cm"># Run the same checks on source and target, then compare the answers</span>
+<pre data-lang="python"><code><span class="cm"># Run the same checks on source and target, then compare the answers</span>
 CHECKS = {
     <span class="st">"row_count"</span>:     <span class="st">"SELECT COUNT(*) FROM {t}"</span>,
     <span class="st">"distinct_keys"</span>: <span class="st">"SELECT COUNT(DISTINCT {k}) FROM {t}"</span>,
@@ -232,7 +232,7 @@ CHECKS = {
 
   <h2>Lesson 4: Go-live is the middle of the job, not the end</h2>
   <p>I used to think "deployed to production" meant done. In reality, the first one to two weeks after each ERP went live were some of the most important. I monitored every scheduled load, and I ran orphan analysis: looking for records that point to something that doesn't exist.</p>
-<pre><code><span class="cm">-- Orphans: links pointing to a customer the hub has never seen</span>
+<pre data-lang="sql"><code><span class="cm">-- Orphans: links pointing to a customer the hub has never seen</span>
 <span class="kw">SELECT</span> l.hub_customer_hk, <span class="kw">COUNT</span>(*) <span class="kw">AS</span> orphan_rows
 <span class="kw">FROM</span> raw_vault.link_customer_order l
 <span class="kw">LEFT JOIN</span> raw_vault.hub_customer h

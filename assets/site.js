@@ -169,7 +169,7 @@ window.SITE = {
     call('hit', 'click-' + name).catch(function () {});
     var slug = postSlug(); // per-post signals for the blog monitor
     if (slug && /^listen-post/.test(name)) hitOnce('listen-' + slug);
-    if (slug && /^share-/.test(name)) hitOnce('share-' + slug);
+    if (slug && /^share-(?!card)/.test(name)) hitOnce('share-' + slug);
   });
 
   // ---------- 3. Show counts ----------
@@ -239,15 +239,101 @@ window.SITE = {
       '</div>';
   }
 
-  // 4. Post lists
+  // 4. Post lists: cards on the blog page and the homepage, built from SITE.posts (new posts appear automatically)
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function slugOf(path) { var m = path.match(/\/blog\/([A-Za-z0-9_.-]+?)(\.html)?$/); return m ? m[1].slice(0, 48) : ''; }
+  function seriesInfo(p) {
+    var s = p.series && S.series && S.series[p.series]; if (!s) return null;
+    var live = s.parts.filter(function (x) { return x.path; }).length;
+    return { s: s, total: s.parts.length, live: live };
+  }
+  function card(p, i, h) {
+    var si = seriesInfo(p);
+    return '<article class="pcard' + (i === 0 ? ' latest' : '') + '">' +
+      '<div class="pc-top">' + (i === 0 ? '<span class="pc-badge">Latest</span>' : '') +
+        (si ? '<span class="pc-series">Series · Part ' + p.part + ' of ' + si.total + '</span>' : '') + '</div>' +
+      '<' + h + ' class="pc-title"><a href="' + p.path + '" data-track="post-card-' + slugOf(p.path).slice(0, 30) + '">' + esc(p.title) + '</a></' + h + '>' +
+      '<p class="pc-sum">' + esc(p.summary) + '</p>' +
+      '<div class="pc-tags">' + p.tags.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<div class="pc-foot"><span class="pc-meta">' + p.dateLabel + ' · ' + p.mins + ' min read</span>' +
+        '<span class="pc-acts"><button type="button" class="pc-share" data-share-path="' + p.path + '" data-share-title="' + esc(p.title) + '" aria-haspopup="true" aria-expanded="false" aria-label="Share this post: ' + esc(p.title) + '" title="Share">' + svg('more') + '<span>Share</span></button>' +
+        '<span class="pc-read" aria-hidden="true">Read →</span></span></div></article>';
+  }
   function forms() {
     [].forEach.call(document.querySelectorAll('[data-posts]'), function (box) {
-      box.innerHTML = S.posts.map(function (p) {
-        return '<a class="post-item" href="' + p.path + '">' +
-          '<span class="label">' + (p.series && S.series && S.series[p.series] ? 'Part ' + p.part + ' · ' + S.series[p.series].title + ' · ' : '') + p.dateLabel + ' · ' + p.mins + ' min read</span>' +
-          '<b>' + p.title + '</b><span class="sum">' + p.summary + '</span>' +
-          '<span class="tags">' + p.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</span></a>';
-      }).join('');
+      var n = +box.getAttribute('data-limit') || S.posts.length, h = box.getAttribute('data-heading') || 'h2';
+      box.classList.add('pcards');
+      box.innerHTML = S.posts.slice(0, n).map(function (p, i) { return card(p, i, h); }).join('');
+    });
+    [].forEach.call(document.querySelectorAll('[data-series-strip]'), function (box) {
+      var key = box.getAttribute('data-series-strip'), s = S.series && S.series[key]; if (!s) return;
+      var live = s.parts.filter(function (x) { return x.path; }), pct = Math.round(live.length / s.parts.length * 100);
+      box.className = 'sstrip';
+      box.innerHTML = '<div class="ss-text"><span class="label">Ongoing series</span><b>' + esc(s.title) + '</b>' +
+        '<span class="ss-count">' + live.length + ' of ' + s.parts.length + ' parts published</span></div>' +
+        '<div class="ss-bar" role="progressbar" aria-label="Series progress" aria-valuemin="0" aria-valuemax="' + s.parts.length + '" aria-valuenow="' + live.length + '"><i style="width:' + pct + '%"></i></div>' +
+        (live[0] ? '<a class="ss-go" href="' + live[0].path + '" data-track="series-start">Start with Part 1 →</a>' : '');
+    });
+  }
+
+  // Share menu for post cards: the phone's own share sheet on touch screens, a small menu elsewhere
+  function shareItems(url, title) {
+    function u(ref) { return encodeURIComponent(url + '?ref=' + ref); }
+    return [
+      ['linkedin', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u('linkedin')],
+      ['whatsapp', 'WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(title + ' ') + u('whatsapp')],
+      ['x', 'X', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + u('x')],
+      ['email', 'Email', 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent('Thought you might find this useful: ') + u('email')]
+    ];
+  }
+  function copyText(text, ok, fail) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fail); else fail();
+  }
+  function cardShare() {
+    var pop = null, owner = null;
+    function place() { // keep the menu next to its button; close it once the button scrolls off screen
+      var r = owner.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = pop.offsetWidth, hgt = pop.offsetHeight;
+      if (r.bottom < 0 || r.top > window.innerHeight) { close(); return; }
+      var top = r.bottom + 6; if (top + hgt > window.innerHeight - 8) top = Math.max(8, r.top - hgt - 6);
+      pop.style.top = Math.round(top) + 'px';
+      pop.style.left = Math.round(Math.min(Math.max(8, r.right - w), vw - w - 8)) + 'px';
+    }
+    function close(back) { if (!pop || pop.hidden) return; pop.hidden = true; owner.setAttribute('aria-expanded', 'false'); if (back) owner.focus(); }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.pc-share');
+      if (!b) { if (pop && !pop.contains(e.target)) close(); return; }
+      e.preventDefault(); e.stopPropagation();
+      var path = b.getAttribute('data-share-path'), title = b.getAttribute('data-share-title'), url = location.origin + path, slug = slugOf(path);
+      if (counting()) { call('hit', 'click-share-card-open').catch(function () {}); }
+      if (navigator.share && window.matchMedia && matchMedia('(pointer:coarse)').matches) {
+        if (counting()) hitOnce('share-' + slug);
+        navigator.share({ title: title, url: url + '?ref=share' }).catch(function () {});
+        return;
+      }
+      if (pop && !pop.hidden && owner === b) { close(true); return; }
+      if (!pop) {
+        pop = document.createElement('div'); pop.className = 'sharepop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Share this post');
+        document.body.appendChild(pop);
+        pop.addEventListener('click', function (ev) {
+          var a = ev.target.closest('a,button'); if (!a) return;
+          var s = pop.getAttribute('data-slug');
+          if (counting() && s) hitOnce('share-' + s);
+          if (a.hasAttribute('data-copy')) {
+            var link = pop.getAttribute('data-url') + '?ref=share', m = pop.querySelector('.sp-msg');
+            copyText(link, function () { m.textContent = 'Link copied.'; }, function () { m.textContent = link; });
+          } else setTimeout(close, 50);
+        });
+        document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(true); });
+        window.addEventListener('scroll', function () { if (pop && !pop.hidden) place(); }, { passive: true });
+        window.addEventListener('resize', function () { close(); });
+      }
+      owner = b; pop.setAttribute('data-url', url); pop.setAttribute('data-slug', slug);
+      pop.innerHTML = '<b class="sp-title">Share this post</b>' + shareItems(url, title).map(function (i) {
+        return '<a href="' + i[2] + '"' + (i[0] === 'email' ? '' : ' target="_blank" rel="noopener"') + ' data-track="share-card-' + i[0] + '">' + svg(i[0]) + '<span>' + i[1] + '</span></a>';
+      }).join('') + '<button type="button" data-copy data-track="share-card-copy">' + svg('copy') + '<span>Copy link</span></button><p class="sp-msg" aria-live="polite"></p>';
+      pop.hidden = false; b.setAttribute('aria-expanded', 'true');
+      place();
+      var f = pop.querySelector('a'); if (f) f.focus();
     });
   }
 
@@ -276,15 +362,41 @@ window.SITE = {
     if (d.text === 's' || d.text === 'l' || d.text === 'xl') h.setAttribute('data-text', d.text); else h.removeAttribute('data-text');
     if (d.width === 'wide') h.setAttribute('data-width', 'wide'); else h.removeAttribute('data-width');
   }
-  function setD(d) { try { localStorage.setItem(DKEY, JSON.stringify(d)); } catch (e) {} applyD(d); }
+  function setD(d) { try { localStorage.setItem(DKEY, JSON.stringify(d)); } catch (e) {} applyD(d); themeSync(); }
   var DOPTS = [
     ['text', 'Text size', [['s', 'A−', 'Small'], ['m', 'A', 'Normal'], ['l', 'A+', 'Large'], ['xl', 'A++', 'Extra large']], 'm'],
     ['width', 'Reading width', [['normal', 'Comfortable'], ['wide', 'Wide']], 'normal'],
     ['theme', 'Theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], 'auto']
   ];
+  var MQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark() { var t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : !!(MQ && MQ.matches); }
+  var ICON_SUN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var ICON_MOON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var themeSync = function () {};
+  // One-tap light/dark switch. Shows a moon in light mode and a sun in dark mode, like most apps.
+  function themeToggle(disp) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'themebtn themetog'; b.id = 'themetog';
+    disp.parentNode.insertBefore(b, disp);
+    themeSync = function () {
+      var dark = isDark(), label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      b.innerHTML = dark ? ICON_SUN : ICON_MOON;
+      b.setAttribute('aria-label', label); b.title = label;
+      b.setAttribute('data-track', dark ? 'theme-to-light' : 'theme-to-dark');
+    };
+    b.addEventListener('click', function () {
+      var d = getD(), want = isDark() ? 'light' : 'dark';
+      var sys = MQ && MQ.matches ? 'dark' : 'light';
+      if (want === sys) delete d.theme; else d.theme = want; // matching the device setting goes back to Auto
+      setD(d);
+    });
+    if (MQ && MQ.addEventListener) MQ.addEventListener('change', function () { themeSync(); });
+    themeSync();
+  }
   function display() {
     var btn = document.getElementById('display');
     if (!btn) return;
+    themeToggle(btn);
     btn.innerHTML = '<svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 8.5 5h1L15 19M5 14h7"/><path d="M15.5 12.5a3 3 0 1 1 0 5.6M21 10v9"/></svg>Display';
     var p = document.createElement('div');
     p.className = 'dpanel'; p.id = 'dpanel'; p.hidden = true;
@@ -376,11 +488,67 @@ window.SITE = {
       if (!s) return;
       var here = location.pathname;
       box.classList.add('series');
-      box.innerHTML = '<span class="label">Series · ' + s.title + '</span><ol>' + s.parts.map(function (p, i) {
+      var live = s.parts.filter(function (x) { return x.path; }).length;
+      box.innerHTML = '<div class="sr-head"><span class="label">Series · ' + s.title + '</span><span class="sr-count">' + live + ' of ' + s.parts.length + ' published</span></div>' +
+        '<div class="ss-bar" aria-hidden="true"><i style="width:' + Math.round(live / s.parts.length * 100) + '%"></i></div><ol>' + s.parts.map(function (p, i) {
         var cur = p.path === here;
         var body = cur ? '<b>' + p.title + '</b><em>You are here</em>' : (p.path ? '<a href="' + p.path + '">' + p.title + '</a>' : '<span class="soon">' + p.title + '</span><em>Coming soon</em>');
         return '<li' + (cur ? ' aria-current="page"' : '') + '><span class="sn">Part ' + (i + 1) + '</span>' + body + '</li>';
       }).join('') + '</ol>';
+    });
+  }
+
+  // Previous / next part at the end of a series post
+  function seriesNav() {
+    var art = document.querySelector('article[data-listen-article]'), box = document.querySelector('[data-series]');
+    if (!art || !box || !postSlug()) return;
+    var s = S.series && S.series[box.getAttribute('data-series')]; if (!s) return;
+    var i = -1; s.parts.forEach(function (p, k) { if (p.path === location.pathname) i = k; });
+    if (i < 0) return;
+    function cell(p, k, dir) {
+      if (!p) return '<span></span>';
+      var lab = (dir === 'prev' ? '← Previous' : 'Next →') + ' · Part ' + (k + 1);
+      return p.path ? '<a class="sn-' + dir + '" href="' + p.path + '" data-track="series-' + dir + '"><span class="label">' + lab + '</span><b>' + esc(p.title) + '</b></a>'
+                    : '<div class="sn-' + dir + ' sn-soon"><span class="label">' + lab + '</span><b>' + esc(p.title) + '</b><em>Coming soon. <a href="/blog/#follow" data-track="series-follow">Get notified</a></em></div>';
+    }
+    var nav = document.createElement('nav'); nav.className = 'snav'; nav.setAttribute('aria-label', 'More in this series'); nav.setAttribute('data-listen-skip', '');
+    nav.innerHTML = cell(s.parts[i - 1], i - 1, 'prev') + cell(s.parts[i + 1], i + 1, 'next');
+    var at = document.getElementById('share') || art.querySelector(':scope > hr');
+    art.insertBefore(nav, at || null);
+  }
+
+  // Code examples: language label and a one-click copy button (like GitHub and documentation sites)
+  var LANG = { sql: 'SQL', python: 'Python', py: 'Python', scala: 'Scala', bash: 'Bash', sh: 'Shell', json: 'JSON', yaml: 'YAML', js: 'JavaScript', text: 'Text' };
+  function guessLang(pre) {
+    var c = pre.textContent.trim();
+    if (/^\/\/|\bval\s+\w+\s*=/.test(c)) return 'scala';
+    if (/^#|\bdef\s+\w+\(|^\s*import\s+\w+/m.test(c) && !/\bSELECT\b/.test(c.split('\n')[0])) return 'python';
+    if (/^--|\b(SELECT|INSERT|CREATE|MERGE)\b/i.test(c)) return 'sql';
+    if (/^\$ |\b(pip|python3|cd|ls)\s/.test(c)) return 'bash';
+    return 'text';
+  }
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  function codeBlocks() {
+    [].forEach.call(document.querySelectorAll('main pre'), function (pre) {
+      if (pre.classList.contains('has-head')) return;
+      var k = (pre.getAttribute('data-lang') || guessLang(pre)).toLowerCase(), name = LANG[k] || k.toUpperCase();
+      var head = document.createElement('div'); head.className = 'code-head'; head.setAttribute('data-listen-skip', '');
+      head.innerHTML = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lang">' + esc(name) + '</span>' +
+        '<span class="cc-msg" aria-live="polite"></span><button type="button" class="code-copy" aria-label="Copy ' + esc(name) + ' code" title="Copy code" data-track="code-copy">' + svg('copy') + '</button>';
+      pre.parentNode.insertBefore(head, pre); pre.classList.add('has-head');
+      var btn = head.querySelector('button'), msg = head.querySelector('.cc-msg'), timer;
+      btn.addEventListener('click', function () {
+        var text = pre.innerText.replace(/\n$/, '');
+        function done(ok) {
+          clearTimeout(timer);
+          btn.innerHTML = ok ? ICON_CHECK : svg('copy'); btn.classList.toggle('ok', ok);
+          msg.textContent = ok ? 'Copied' : 'Press Ctrl+C to copy';
+          timer = setTimeout(function () { btn.innerHTML = svg('copy'); btn.classList.remove('ok'); msg.textContent = ''; }, 2000);
+        }
+        copyText(text, function () { done(true); }, function () { // fallback: select the code so Ctrl+C works
+          var r = document.createRange(); r.selectNodeContents(pre); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); done(false);
+        });
+      });
     });
   }
 
@@ -484,7 +652,7 @@ window.SITE = {
   }
 
   function start() {
-    autoListen(); display(); series(); shareBar(); postExtras(); comments(); copyFeed();
+    autoListen(); display(); series(); codeBlocks(); shareBar(); seriesNav(); postExtras(); comments(); copyFeed(); cardShare();
     snapshot();
     footer(); forms(); track().then(fillCounters);
     var up = document.querySelector('.sf-up');

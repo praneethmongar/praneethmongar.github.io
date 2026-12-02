@@ -247,10 +247,6 @@ button.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)
   .award{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:no-preference){.tab{transition:background .15s,border-color .15s}}
-.post-card{display:flex;flex-direction:column;gap:8px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--fg);text-decoration:none;max-width:760px}
-.post-card p{color:var(--muted)}
-.post-card .read{color:var(--accent);font-weight:600}
-.post-card:hover{border-color:var(--accent)}
 .start{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .start>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .start b{font-family:var(--display);font-size:1.05rem}
@@ -259,7 +255,6 @@ button.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)
 .start .acts a,.start .acts button{font:inherit;font-size:.85rem;font-weight:500;color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 10px;text-decoration:none;cursor:pointer}
 .start .acts a:hover,.start .acts button:hover{border-color:var(--accent)}
 a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
-.blog-more{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-weight:500}
 @media (max-width:820px){.start{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.start{grid-template-columns:1fr}}
 @media (max-width:700px){.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:2px}.nav::-webkit-scrollbar{display:none}.nav button{flex:none}}
@@ -470,13 +465,12 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
 
   <section aria-labelledby="blog-h">
     <div class="sec-head"><span class="label">Writing</span><h2 id="blog-h">Blog</h2><p>Notes from real projects, written so a fresher can follow them.</p></div>
-    <a class="post-card" href="blog/17-erp-systems-one-data-vault.html">
-      <span class="label">November 2026 · 8 min read</span>
-      <h3>17 ERP systems, one Data Vault: what loading them into Snowflake taught me</h3>
-      <p>Five lessons from profiling, building, releasing and supporting 17+ supply chain ERP systems on one Data Vault 2.0 model.</p>
-      <span class="read">Read the post →</span>
-    </a>
-    <div class="blog-more"><a href="blog/">All posts</a><a href="blog/#follow" data-track="blog-section-follow">Follow new posts</a></div>
+    <div data-series-strip="big-data-to-snowflake"></div>
+    <div class="pcards" data-posts data-limit="2" data-heading="h3">
+      <article class="pcard"><h3 class="pc-title"><a href="blog/big-data-to-snowflake-part-1.html">From Hadoop to Snowflake: the tools changed, the questions didn't</a></h3><p class="pc-sum">Part 1 of my journey from Hadoop, Hive and Spark to Snowflake.</p></article>
+      <article class="pcard"><h3 class="pc-title"><a href="blog/17-erp-systems-one-data-vault.html">17 ERP systems, one Data Vault: what loading them into Snowflake taught me</a></h3><p class="pc-sum">Five lessons from 17+ supply chain ERP systems on one Data Vault 2.0 model.</p></article>
+    </div>
+    <div class="blog-acts"><a class="primary" href="blog/" data-track="blog-section-all">All posts →</a><a href="blog/#follow" data-track="blog-section-follow">Follow new posts</a><a href="blog/reading-list.html" data-track="blog-section-reading">Reading list</a></div>
   </section>
 
   <section aria-labelledby="contact-h">

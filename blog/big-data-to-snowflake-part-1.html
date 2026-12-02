@@ -122,7 +122,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
   <h2>What changed when I moved to Snowflake</h2>
   <p>The biggest shift was how much of the machinery simply disappeared. In Snowflake, storage and compute are separate. You don't manage a cluster; you pick a virtual warehouse size, run your SQL, and the warehouse can suspend itself when it isn't needed. Data is stored in micro-partitions that the platform manages for you.</p>
   <p>Here is a task every data engineer meets sooner or later: keep only the latest version of each customer record. This is how it typically looks in Spark with Scala:</p>
-<pre><code><span class="cm">// Spark (Scala): keep the latest row per customer</span>
+<pre data-lang="scala"><code><span class="cm">// Spark (Scala): keep the latest row per customer</span>
 <span class="kw">val</span> w = Window.partitionBy(<span class="st">"customer_id"</span>).orderBy(col(<span class="st">"updated_at"</span>).desc)
 <span class="kw">val</span> latest = customers
   .withColumn(<span class="st">"rn"</span>, row_number().over(w))
@@ -130,7 +130,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
   .drop(<span class="st">"rn"</span>)
 latest.write.mode(<span class="st">"overwrite"</span>).parquet(<span class="st">"/data/curated/customers"</span>)</code></pre>
   <p>And this is the same idea in Snowflake SQL:</p>
-<pre><code><span class="cm">-- Snowflake: keep the latest row per customer</span>
+<pre data-lang="sql"><code><span class="cm">-- Snowflake: keep the latest row per customer</span>
 <span class="kw">CREATE OR REPLACE TABLE</span> curated.customers <span class="kw">AS</span>
 <span class="kw">SELECT</span> *
 <span class="kw">FROM</span> raw.customers
