@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/prefs.js"></script>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<title>Retail Data Vault project | Praneeth Mongar</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Open-source Data Vault 2.0 and Medallion project on synthetic retail data, with a live SQL demo you can run in your browser.">
+<link rel="canonical" href="https://praneethmongar.github.io/projects/retail-data-vault.html">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script src="/assets/listen.js" defer></script>
+<style>
+.pbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.pbtns a,.pbtns button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+.pbtns a:hover,.pbtns button:hover{border-color:var(--accent)}
+.pbtns .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,var(--bg))}
+.facts{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.facts b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.1}
+.facts span{font-size:.85rem;color:var(--muted)}
+.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 14px 16px;font-size:.93rem;line-height:1.45}
+.flow li b{display:block;font-family:var(--display);font-size:1.05rem;margin-bottom:4px}
+.flow li small{display:block;color:var(--muted);margin-top:6px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;background:var(--bg);line-height:1;z-index:1}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}}
+.qa{width:100%;border-collapse:collapse;font-size:.94rem;margin:12px 0}
+.qa th,.qa td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.qa th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.qa code{font-size:.85em}
+.qa-wrap{overflow-x:auto}
+#demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+#demo h2{margin-top:0}
+.d-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.d-chips button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:7px 13px;min-height:38px;cursor:pointer}
+.d-chips button:hover{border-color:var(--accent)}
+.d-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,var(--bg))}
+#demo textarea{display:block;width:100%;min-height:10.5rem;box-sizing:border-box;font-family:var(--mono);font-size:.88rem;line-height:1.55;background:#0F1B24;color:#E6EDF2;border:1px solid #2A3946;border-radius:10px;padding:12px 14px;resize:vertical;tab-size:2}
+.d-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.d-bar button{font:inherit;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:9px 16px;min-height:42px;cursor:pointer}
+.d-bar button.run{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,var(--bg))}
+.d-bar button:disabled{opacity:.5;cursor:not-allowed}
+.d-status{font-size:.88rem;color:var(--muted)}
+.d-status.bad{color:#C0392B}
+:root[data-theme="dark"] .d-status.bad{color:#FF8A7A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .d-status.bad{color:#FF8A7A}}
+.d-scroll{overflow:auto;max-height:26rem;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.d-scroll table{border-collapse:collapse;width:100%;font-size:.88rem;font-family:var(--mono)}
+.d-scroll th,.d-scroll td{padding:7px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+.d-scroll th{position:sticky;top:0;background:var(--surface);font-weight:600}
+.d-scroll td.n{text-align:right}
+.d-schema{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;font-size:.88rem}
+.d-schema li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.d-schema span{color:var(--muted);font-size:.8rem}
+.d-schema small{color:var(--muted);overflow-wrap:anywhere}
+#demo details{margin-top:12px}
+#demo summary{cursor:pointer;font-weight:600;min-height:32px}
+.note{border-left:4px solid var(--accent);background:var(--surface);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.94rem;margin:18px 0}
+</style>
+<script src="/assets/vendor/sql-wasm.js" defer></script>
+<script src="/assets/demo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="back" href="/">← Praneeth Mongar</a>
+  <div class="tb-tools"><button class="themebtn" type="button" data-listen data-track="listen-project" aria-pressed="false" hidden><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button></div>
+</div></header>
+
+<main id="main"><article data-listen-article>
+  <span class="label">Project · Open source</span>
+  <h1 style="margin-top:10px">Retail Data Vault: from raw sales files to business answers</h1>
+  <p class="lead" style="margin-top:18px">A small, complete data pipeline I built to show how I work. It takes raw files from three stores, keeps every change in a Data Vault 2.0 model, and turns it into views that answer questions a shop owner would ask. All data is synthetic.</p>
+
+  <div class="pbtns" data-listen-skip>
+    <a class="primary" href="#demo" data-track="project-demo-jump">Try the live demo</a>
+    <a href="https://github.com/praneethmongar/retail-dv-medallion" target="_blank" rel="noopener" data-track="project-github">View the code on GitHub</a>
+    <button type="button" class="pc-share" data-share-path="/projects/retail-data-vault.html" data-share-title="Retail Data Vault: a data engineering project by Praneeth Mongar" aria-haspopup="true" aria-expanded="false">Share</button>
+  </div>
+
+  <ul class="facts" aria-label="Project facts">
+    <li><b>21</b><span>model objects: 7 hubs, 4 links, 10 satellites</span></li>
+    <li><b>6,620</b><span>sale lines across 3 stores and 2 months</span></li>
+    <li><b>16</b><span>automated tests, run on every push</span></li>
+    <li><b>2</b><span>SQL dialects made from one set of specs</span></li>
+  </ul>
+
+  <h2>The problem</h2>
+  <p>A business with several stores gets data from several systems. Each one has its own files, its own timing, and prices that change. The owner still wants simple answers: which store is doing best, what is about to run out, did the price rise work. And when a source changes, the history must not be lost.</p>
+
+  <h2>What I built</h2>
+  <ol class="flow">
+    <li><b>Bronze</b>Raw files, exactly as each store sends them.<small>CSV extracts for sales, purchases, stock and the product catalogue</small></li>
+    <li><b>Silver</b>A Data Vault 2.0 model that keeps full history.<small>Hubs, links and satellites, loaded in 8 runs</small></li>
+    <li><b>Gold</b>Business views that answer real questions.<small>Views checked by automated tests against known answers</small></li>
+    <li><b>Hand-off</b>Clean files ready for forecasting.<small>Daily sales, product trend, stock levels</small></li>
+  </ol>
+  <p>The part I am most pleased with is the engine. Each hub, link and satellite is described in a small YAML file. One generator reads those files and writes the load SQL for SQLite (which runs here) and for Snowflake (reference output). Adding a new object means adding one file, not writing new SQL.</p>
+
+  <h2>Questions it answers</h2>
+  <div class="qa-wrap" data-listen-skip><table class="qa">
+    <thead><tr><th scope="col">Question</th><th scope="col">Gold view</th></tr></thead>
+    <tbody>
+      <tr><td>Which store is doing best, and is it improving?</td><td><code>gold_store_monthly_performance</code></td></tr>
+      <tr><td>Which floor of the two-floor store earns its keep?</td><td><code>gold_ichoda_floor_performance</code></td></tr>
+      <tr><td>How much is wholesale, and how much is walk-in?</td><td><code>gold_channel_mix_by_store</code></td></tr>
+      <tr><td>Did the November price rise work?</td><td><code>gold_price_change_impact</code></td></tr>
+      <tr><td>What is about to run out?</td><td><code>gold_stockout_risk</code></td></tr>
+      <tr><td>What is selling, and what is dead stock?</td><td><code>gold_product_month_trend</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>Try them yourself below.</p>
+
+  <section id="demo" data-listen-skip aria-labelledby="demo-h">
+    <h2 id="demo-h">Live demo: run SQL on the Gold layer</h2>
+    <p>Pick a question, or edit the query. It runs in your browser on a 120 KB copy of the Gold tables. Nothing you type is sent anywhere, and only SELECT queries are allowed.</p>
+    <div class="d-chips" role="group" aria-label="Example questions">
+      <button type="button" data-preset="stores" aria-pressed="false" data-track="project-demo-preset">Best store?</button>
+      <button type="button" data-preset="floors" aria-pressed="false" data-track="project-demo-preset">Which floor?</button>
+      <button type="button" data-preset="channel" aria-pressed="false" data-track="project-demo-preset">Wholesale vs retail</button>
+      <button type="button" data-preset="price" aria-pressed="false" data-track="project-demo-preset">Price rise impact</button>
+      <button type="button" data-preset="stock" aria-pressed="false" data-track="project-demo-preset">Running out</button>
+      <button type="button" data-preset="movers" aria-pressed="false" data-track="project-demo-preset">Top movers</button>
+    </div>
+    <label for="sql" class="d-lab" style="font-size:.88rem;color:var(--muted)">SQL query (Ctrl or Cmd + Enter to run)</label>
+    <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">-- Loading…</textarea>
+    <div class="d-bar">
+      <button type="button" class="run" data-run data-track="project-demo-run">Run query</button>
+      <button type="button" data-copy-sql data-track="project-demo-copy">Copy SQL</button>
+      <span class="d-status" role="status" aria-live="polite">Loading the demo database…</span>
+    </div>
+    <div class="d-out"></div>
+    <details>
+      <summary>Tables you can query</summary>
+      <ul class="d-schema"></ul>
+    </details>
+    <p class="hint" style="color:var(--muted);font-size:.85rem;margin-bottom:0">The November price change is a scenario built into the data generator, so the results show how the pipeline answers the question, not a real market finding.</p>
+  </section>
+
+  <h2>Run it yourself</h2>
+  <p>You need Python 3.12 or newer. The whole pipeline runs in about a minute on a laptop, with no cloud account.</p>
+  <pre data-lang="bash"><code>git clone https://github.com/praneethmongar/retail-dv-medallion
+cd retail-dv-medallion
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python scripts/run_pipeline.py --reset --all
+python gold/build_gold.py
+pytest tests/ -v</code></pre>
+
+  <h2>What I would add next</h2>
+  <ul>
+    <li><b>A scheduler</b> such as Airflow, so runs start on their own.</li>
+    <li><b>A real Snowflake run.</b> The Snowflake SQL is generated from the same specs but has not been executed yet.</li>
+    <li><b>Point-in-time tables</b> so the Gold views stay fast on millions of rows.</li>
+    <li><b>A forecasting model</b> on the exported files, which is the planned next project.</li>
+  </ul>
+
+  <div class="note"><b>About the data.</b> This is a personal project on synthetic data. It uses no employer or client data, code or schemas. All numbers are generated for the demo.</div>
+
+  <p class="hint" style="color:var(--muted);font-size:.92rem">Questions or ideas? <a href="mailto:praneethmongar@gmail.com?subject=Retail%20Data%20Vault%20project" data-track="project-email">Email me</a>, or read my <a href="/blog/">blog</a>.</p>
+</article></main>
+
+<footer id="site-footer"></footer>
+</body>
+</html>

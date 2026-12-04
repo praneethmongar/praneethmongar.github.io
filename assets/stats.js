@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
     { title: 'How readers shared posts', rows: [['LinkedIn', 'share-linkedin'], ['WhatsApp', 'share-whatsapp'], ['X', 'share-x'], ['Email', 'share-email'], ['Copy link', 'share-copy'], ['Phone share menu', 'share-native'], ['Discuss on LinkedIn', 'discuss-linkedin'], ['Discuss by email', 'discuss-email']].map(function (r) { return [r[0], 'click-' + r[1]]; }) }
   ];
   var GROUPS = [
-    { title: 'Pages', rows: [['Homepage', '/'], ['Blog list', '/blog/'], ['Reading list', '/blog/reading-list.html']].concat(S.posts.map(function (p) { return ['Post: ' + p.title, p.path]; })).concat([['Privacy', '/privacy.html'], ['Follow by RSS', '/rss.html'], ['404 page', '/404.html']]).map(function (r) { return [r[0], S.keyFor(r[1])]; }) },
+    { title: 'Pages', rows: [['Homepage', '/'], ['Blog list', '/blog/'], ['Reading list', '/blog/reading-list.html'], ['Project: Retail Data Vault', '/projects/retail-data-vault.html']].concat(S.posts.map(function (p) { return ['Post: ' + p.title, p.path]; })).concat([['Privacy', '/privacy.html'], ['Follow by RSS', '/rss.html'], ['404 page', '/404.html']]).map(function (r) { return [r[0], S.keyFor(r[1])]; }) },
     { title: 'Where all visitors came from', rows: SRC.map(function (k) { return [SRC_NAMES[k], 'src-' + k]; }) },
     { title: 'Devices', rows: [['Phone', 'dev-mobile'], ['Tablet', 'dev-tablet'], ['Computer', 'dev-desktop']] },
     { title: 'New vs returning', rows: [['New visitors', 'visitor-new'], ['Returning visitors', 'visitor-returning']] },
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ['Email: recruiter quick facts', 'email-snapshot'], ['Copy email', 'copy-email'], ['Footer: email', 'footer-email'], ['Footer: GitHub', 'footer-github'], ['Footer: Naukri', 'footer-naukri'], ['Footer: YouTube', 'footer-youtube'], ['Footer: Instagram', 'footer-instagram'],
       ['Listen: portfolio top bar', 'listen-home-top'], ['Listen: portfolio hero', 'listen-home-hero'], ['Listen: blog post', 'listen-post'], ['Listen: blog post top bar', 'listen-post-top'], ['Listen: privacy page', 'listen-privacy'], ['Listen: RSS page', 'listen-rss'],
       ['Follow: RSS (blog page)', 'follow-rss'], ['Follow: question (blog page)', 'follow-question'], ['Follow: homepage start', 'start-follow'], ['Follow: homepage blog section', 'blog-section-follow'], ['Post side card: portfolio', 'post-rail-portfolio'], ['Post side card: share', 'post-rail-share'],
-      ['RSS page: copy link', 'rss-copy'], ['RSS page: Feedly', 'rss-feedly'], ['RSS page: Inoreader', 'rss-inoreader'], ['RSS page: LinkedIn', 'rss-linkedin']
+      ['Project: open from homepage card', 'oss-card-title'], ['Project: live demo link (homepage)', 'oss-demo'], ['Project: case study button', 'oss-case-study'], ['Project: GitHub (homepage)', 'oss-github'], ['Project: GitHub (project page)', 'project-github'], ['Project: demo run', 'project-demo-run'], ['Project: demo example question', 'project-demo-preset'], ['Project: demo copy SQL', 'project-demo-copy'], ['Project: email', 'project-email'], ['Listen: project page', 'listen-project'], ['RSS page: copy link', 'rss-copy'], ['RSS page: Feedly', 'rss-feedly'], ['RSS page: Inoreader', 'rss-inoreader'], ['RSS page: LinkedIn', 'rss-linkedin']
     ].map(function (r) { return [r[0], 'click-' + r[1]]; }) }
   ];
   var V = {};
