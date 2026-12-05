@@ -16,9 +16,9 @@ window.SITE = {
     experience: '4+ years',
     location: 'Hyderabad, India',
     stack: 'Snowflake · Azure Data Factory · SQL · Python · Data Vault 2.0',
-    openTo: '',        // e.g. 'Senior Data Engineer roles'
+    openTo: 'Senior Data Engineer roles',        // e.g. 'Senior Data Engineer roles'
     noticePeriod: '',  // e.g. '60 days'
-    workMode: ''       // e.g. 'Hybrid or remote, open to relocation'
+    workMode: 'Hybrid or remote, open to relocation'       // e.g. 'Hybrid or remote, open to relocation'
   },
   // Social links shown in the footer of every page.
   // Paste your profile link between the quotes. Empty links stay hidden.
@@ -27,7 +27,7 @@ window.SITE = {
     { name: 'Naukri',    icon: 'naukri',    url: '' },
     { name: 'GitHub',    icon: 'github',    url: 'https://github.com/praneethmongar' },
     { name: 'YouTube',   icon: 'youtube',   url: '' },
-    { name: 'Instagram', icon: 'instagram', url: '' },
+    { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/praneeth_mongar?bqrl=MWZ2dnl0dnlmZzd5Nw==' },
     { name: 'Email',     icon: 'email',     url: 'mailto:praneethmongar@gmail.com' }
   ],
   // Newest post first. Add one entry here each time you publish.
