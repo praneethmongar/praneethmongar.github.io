@@ -259,3 +259,11 @@ pre.has-head{margin-top:0;border:1px solid #2A3946;border-top:0;border-radius:0 
 
 /* Footer lines up with the page column: reading pages are 720px wide, so the footer is too. */
 body:has(> main > article) .sf-in{max-width:720px}
+
+/* No layout jumps while scripts load (checked with a slow network, cold cache, 390px and 1440px). */
+@media (max-width:480px){.tb-tools{flex:1 1 100%;min-width:0;justify-content:flex-end}}
+body:has(> main > article[data-no-listen]) [data-posts]:empty{min-height:380px}
+@media (max-width:700px){body:has(> main > article[data-no-listen]) [data-posts]:empty{min-height:600px}}
+@media (max-width:480px){body:has(> main > article[data-no-listen]) [data-posts]:empty{min-height:740px}}
+[data-series]:empty{min-height:260px}
+@media (max-width:700px){[data-series]:empty{min-height:424px}}

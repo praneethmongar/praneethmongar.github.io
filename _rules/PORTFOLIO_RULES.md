@@ -14,6 +14,7 @@ These rules keep every page consistent for readers. This folder starts with an u
 - Every image has alt text. Every button is a real `<button>`; every link goes somewhere.
 - The page must work at phone width with no sideways scroll, and in light and dark themes.
 - Text contrast must pass the accessibility check (0 axe violations).
+- No layout jumps. Anything a script adds to a page (buttons, lists, series boxes) needs space reserved in CSS first, so the text below does not move. Check with a slow network, cold cache, at 390px and 1440px. Target: layout shift score under 0.05 on every page.
 
 ## 3. Read aloud
 - Every page with prose gets the Listen button: load `/assets/listen.js` after `site.js`, put `data-listen-article` on the `<article>`, and add a `data-listen` button in the top bar. Copy `privacy.html` as the model.

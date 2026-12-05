@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/assets/prefs.js"></script>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <title>Retail Data Vault project | Praneeth Mongar</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -45,8 +46,8 @@
 .d-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,var(--bg))}
 #demo textarea{display:block;width:100%;min-height:10.5rem;box-sizing:border-box;font-family:var(--mono);font-size:.88rem;line-height:1.55;background:#0F1B24;color:#E6EDF2;border:1px solid #2A3946;border-top:0;border-radius:0 0 12px 12px;margin:0;padding:12px 14px;resize:vertical;tab-size:2}
 #demo .code-head{margin-top:6px}
-.d-bar button.run.nudge{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
-@media (prefers-reduced-motion:no-preference){.d-bar button.run.nudge{animation:dnudge 1.4s ease-in-out infinite}@keyframes dnudge{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 12%,transparent)}}.d-out.flash{animation:dflash .7s ease-out}@keyframes dflash{from{opacity:.25}to{opacity:1}}}
+.d-bar button.run.nudge{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.d-out.flash{animation:dflash .7s ease-out}@keyframes dflash{from{opacity:.25}to{opacity:1}}}
 .d-out:empty{border:1px dashed var(--line);border-radius:10px;padding:18px 14px;color:var(--muted);font-size:.92rem}
 .d-out:empty::before{content:"Results appear here after you press Run query."}
 .d-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
