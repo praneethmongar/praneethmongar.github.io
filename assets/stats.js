@@ -4,7 +4,7 @@
    - Lists your tracked share links for every channel and post. */
 
 // After you choose a passphrase on the stats page, it shows a line like the one below. Paste it here, replacing this line:
-var PASS_HASH = 'b49e76c81fb3ae3869cc98ab3b28302a8a47e667e8e99e9b91428d7e33f9d28a';
+var PASS_HASH = '';
 
 document.addEventListener('DOMContentLoaded', function () {
   var S = window.SITE, SALT = 'praneethmongar-stats-v1', ITER = 150000, BASE = 'https://praneethmongar.github.io';

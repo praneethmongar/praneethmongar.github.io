@@ -1,6 +1,6 @@
 /* Homepage interactions: case studies, skills filter, Data Vault demo, read aloud, certificate. */
 var CASES = [
- {art:"dv",tags:["Snowflake","Data Vault","Stored procedures","SQL","Azure DevOps","Git","CI/CD","Tidal scheduler"],tag:"Flagship", name:"Data Vault 2.0 ingestion for 17+ ERP systems",
+ {art:"dv",tags:["Snowflake","Data Vault","Stored procedures","SQL","Azure DevOps","Git","CI/CD","Job scheduler"],tag:"Flagship", name:"Data Vault 2.0 ingestion for 17+ ERP systems",
   pitch:"I took each ERP system from raw data profiling to production support on one reusable Data Vault 2.0 model in Snowflake, and repeated the same proven pattern 17+ times.",
   stats:[["17+","ERP systems on one model"],["4","environments: Dev, QA, Pre-Prod, Prod"],["1 to 2 weeks","of post go-live support per ERP"]],
   phases:[

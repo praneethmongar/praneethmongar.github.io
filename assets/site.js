@@ -656,7 +656,7 @@ window.SITE = {
     snapshot();
     footer(); forms(); track().then(fillCounters);
     var up = document.querySelector('.sf-up');
-    if (up) up.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    if (up) up.addEventListener('click', function (e) { e.preventDefault(); var far = window.scrollY > 4000; window.scrollTo({ top: 0, behavior: far ? 'auto' : 'smooth' }); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
