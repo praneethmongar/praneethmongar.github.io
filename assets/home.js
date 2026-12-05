@@ -220,7 +220,9 @@ applyFilter();
   });
 })();
 (function(){
-  var ids=['proj-h','dv-h','skills-h','exp-h','blog-h','contact-h'], btns={};
+  var navEl=document.querySelector('.nav');
+  if(navEl){var upd=function(){navEl.classList.toggle('more',navEl.scrollWidth>navEl.clientWidth+2&&navEl.scrollLeft+navEl.clientWidth<navEl.scrollWidth-2)};navEl.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);window.addEventListener('load',upd);upd();}
+  var ids=['proj-h','oss-h','exp-h','skills-h','blog-h','contact-h'], btns={};
   [].forEach.call(document.querySelectorAll('.nav button[data-go]'),function(b){btns[b.getAttribute('data-go')]=b});
   if(!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
@@ -253,21 +255,25 @@ applyFilter();
     'After each go live, I spent one to two weeks checking that the data was correct, refreshing the Snowflake load dashboard, and running orphan analysis, because satellite data changes often. I documented the findings every day for production support.',
     'My current project moves data from a legacy system to a new E R P platform, using Azure Data Factory pipelines and S Q L stored procedures.',
     'Earlier, I led the migration of legacy S A S workflows to Snowflake for supply chain analytics.']},
+   {t:'Project',sel:'section[aria-labelledby="oss-h"]',say:[
+    'Outside work, I built an open source project called Retail Data Vault.',
+    'It loads raw store sales files into a Data Vault two point oh model, and answers business questions with tested views.',
+    'It has sixteen automated tests, and a live S Q L demo that runs in your browser on synthetic data.']},
    {t:'Data model',sel:'section[aria-labelledby="dv-h"]',say:[
     'The Data Vault model keeps business keys in hubs, relationships in links, and history in satellites.',
     'When a source record changes, a new satellite row is added, so the full history is kept. You can try this yourself with the button on this page.']},
+   {t:'Experience',sel:'section[aria-labelledby="exp-h"]',say:[
+    'I am a Senior Systems Engineer at Infosys in Hyderabad, since April twenty twenty five.',
+    'Before that, I worked as a Systems Engineer and Snowflake Developer from March twenty twenty three to April twenty twenty five, and I joined as a trainee in Mysore in October twenty twenty two.',
+    'I hold a B Tech in Computer Science and Engineering, 2018 to 2022, from Kamala Institute of Technology and Science, Karimnagar, affiliated to JNTUH. My CGPA is 6.6.']},
    {t:'Recognition',sel:'section[aria-labelledby="rec-h"]',say:[
     'I received an INSTA Award, a Certificate of Appreciation, from Infosys in November twenty twenty five, for hard work and effort in project delivery.']},
    {t:'Skills',sel:'section[aria-labelledby="skills-h"]',say:[
     'My core stack is Azure Data Factory, Snowflake, S Q L and Python.',
     'I also work with Data Vault modelling, Azure DevOps, C I C D and Git, and I have a big data foundation in Spark, Scala, Hadoop and Hive.']},
-   {t:'Experience',sel:'section[aria-labelledby="exp-h"]',say:[
-    'I am a Senior Systems Engineer at Infosys in Hyderabad, since April twenty twenty five.',
-    'Before that, I worked as a Systems Engineer and Snowflake Developer from March twenty twenty three to April twenty twenty five, and I joined as a trainee in Mysore in October twenty twenty two.',
-    'I hold a B Tech in Computer Science and Engineering, 2018 to 2022, from Kamala Institute of Technology and Science, Karimnagar, affiliated to JNTUH. My CGPA is 6.6.']},
    {t:'Contact',sel:'section[aria-labelledby="contact-h"]',say:[
     'Thank you for listening.',
-    'You can email me or find me on LinkedIn using the links at the bottom of this page, and you can download my resume as a P D F.']}
+    'You can email me or find me on LinkedIn using the links at the bottom of this page, and you can download my resume as a P D F.']},
   ];
   PMListen.init({sections:SECS,buttons:[b1,b2],region:'Audio player for this profile',label:{el:document.querySelector('#listen2 span'),text:'Listen to my profile (about {min} min)'}});
 })();

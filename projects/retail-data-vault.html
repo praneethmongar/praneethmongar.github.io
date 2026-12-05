@@ -43,7 +43,12 @@
 .d-chips button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:7px 13px;min-height:38px;cursor:pointer}
 .d-chips button:hover{border-color:var(--accent)}
 .d-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,var(--bg))}
-#demo textarea{display:block;width:100%;min-height:10.5rem;box-sizing:border-box;font-family:var(--mono);font-size:.88rem;line-height:1.55;background:#0F1B24;color:#E6EDF2;border:1px solid #2A3946;border-radius:10px;padding:12px 14px;resize:vertical;tab-size:2}
+#demo textarea{display:block;width:100%;min-height:10.5rem;box-sizing:border-box;font-family:var(--mono);font-size:.88rem;line-height:1.55;background:#0F1B24;color:#E6EDF2;border:1px solid #2A3946;border-top:0;border-radius:0 0 12px 12px;margin:0;padding:12px 14px;resize:vertical;tab-size:2}
+#demo .code-head{margin-top:6px}
+.d-bar button.run.nudge{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+@media (prefers-reduced-motion:no-preference){.d-bar button.run.nudge{animation:dnudge 1.4s ease-in-out infinite}@keyframes dnudge{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 12%,transparent)}}.d-out.flash{animation:dflash .7s ease-out}@keyframes dflash{from{opacity:.25}to{opacity:1}}}
+.d-out:empty{border:1px dashed var(--line);border-radius:10px;padding:18px 14px;color:var(--muted);font-size:.92rem}
+.d-out:empty::before{content:"Results appear here after you press Run query."}
 .d-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
 .d-bar button{font:inherit;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:9px 16px;min-height:42px;cursor:pointer}
 .d-bar button.run{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,var(--bg))}
@@ -69,6 +74,7 @@
 <script src="/assets/demo.js" defer></script>
 </head>
 <body>
+<!-- Contributors: read _rules/PORTFOLIO_RULES.md before editing this page. Run python3 _rules/check_rules.py before upload. -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="in">
   <a class="back" href="/">← Praneeth Mongar</a>
@@ -121,7 +127,7 @@
 
   <section id="demo" data-listen-skip aria-labelledby="demo-h">
     <h2 id="demo-h">Live demo: run SQL on the Gold layer</h2>
-    <p><strong>New here? Start here:</strong> press <em>Best store?</em>, then <em>Run</em>. You will see which store sold the most.</p>
+    <p><strong>New here? Start here:</strong> press <em>Best store?</em>, then press <em>Run query</em>. You will see how each store sold month by month.</p>
     <p>Pick a question, or edit the query. It runs in your browser on a 120 KB copy of the Gold tables. Nothing you type is sent anywhere, and only SELECT queries are allowed.</p>
     <div class="d-chips" role="group" aria-label="Example questions">
       <button type="button" data-preset="stores" aria-pressed="false" data-track="project-demo-preset">Best store?</button>
@@ -132,10 +138,10 @@
       <button type="button" data-preset="movers" aria-pressed="false" data-track="project-demo-preset">Top movers</button>
     </div>
     <label for="sql" class="d-lab" style="font-size:.88rem;color:var(--muted)">SQL query (Ctrl or Cmd + Enter to run)</label>
+    <div class="code-head" data-listen-skip><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lang">SQL</span><span class="cc-msg" aria-live="polite"></span><button type="button" class="code-copy" data-copy-sql aria-label="Copy SQL code" title="Copy code" data-track="project-demo-copy"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
     <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">-- Loading…</textarea>
     <div class="d-bar">
       <button type="button" class="run" data-run data-track="project-demo-run">Run query</button>
-      <button type="button" data-copy-sql data-track="project-demo-copy">Copy SQL</button>
       <span class="d-status" role="status" aria-live="polite">Loading the demo database…</span>
     </div>
     <div class="d-out"></div>

@@ -202,6 +202,12 @@ dialog#certdlg .btn{margin-top:10px}
 button.ghost{font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;color:var(--fg)}
 button.ghost .ic2{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
 .themebtn .ic2{width:15px;height:15px;vertical-align:-3px;margin-right:5px}
+.resume-top{text-decoration:none;font-weight:600;color:var(--accent);border-color:var(--accent)}
+.resume-top:hover{background:var(--accent-soft)}
+@media (max-width:560px){.topbar .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;overflow:visible;width:100%}.topbar .nav button{text-align:center;font-size:.86rem;padding:7px 4px;border-color:var(--line)}}
+@media (max-width:700px){.topbar .resume-top{display:none}.topbar .nav{gap:0;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.topbar .nav button{font-size:.8rem;padding:6px 7px}.nav.more{-webkit-mask-image:linear-gradient(to right,#000 86%,transparent);mask-image:linear-gradient(to right,#000 86%,transparent)}}
+@media (min-width:1400px){html body .sf-in{max-width:75rem}}
+html[data-width="wide"] body .sf-in{max-width:1320px}
 .nav button[aria-current="true"]{border-color:transparent;color:var(--accent);font-weight:600;background:var(--accent-soft)}
 h2[id]{scroll-margin-top:96px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
@@ -264,6 +270,7 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
 <script src="assets/site.js" defer></script>
 </head>
 <body>
+<!-- Contributors: read _rules/PORTFOLIO_RULES.md before editing this page. Run python3 _rules/check_rules.py before upload. -->
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="wrap">
@@ -272,13 +279,13 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
     <a class="brand" href="/" aria-label="Praneeth Mongar, home"><span class="mono" aria-hidden="true">PM</span><span class="bname">Praneeth Mongar</span></a>
     <nav class="nav" aria-label="Sections">
       <button type="button" data-go="proj-h">Work</button>
-      <button type="button" data-go="dv-h">Data model</button>
-      <button type="button" data-go="skills-h">Skills</button>
+      <button type="button" data-go="oss-h">Project</button>
       <button type="button" data-go="exp-h">Experience</button>
+      <button type="button" data-go="skills-h">Skills</button>
       <button type="button" data-go="blog-h">Blog</button>
       <button type="button" data-go="contact-h">Contact</button>
     </nav>
-    <div class="tools"><button class="themebtn" id="listen" type="button" aria-pressed="false" data-track="listen-home-top"><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button></div>
+    <div class="tools"><a class="themebtn resume-top" href="Praneeth_Mongar_Data_Engineer_Resume.pdf" download="Praneeth_Mongar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener" data-track="resume-download-top">Resume</a><button class="themebtn" id="listen" type="button" aria-pressed="false" data-track="listen-home-top"><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Listen</button><button class="themebtn" id="display" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dpanel">Display</button></div>
   </header>
   <main id="main">
 
@@ -302,7 +309,7 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
     <div class="query" aria-label="Profile summary shown as a query result">
       <div class="query-bar"><span class="kw">SELECT</span> * <span class="kw">FROM</span> engineer;</div>
       <div class="rows">
-        <div>role</div><div>Senior Systems Engineer</div>
+        <div>role</div><div>Data Engineer (Senior Systems Engineer)</div>
         <div>years</div><div>4+</div>
         <div>warehouse</div><div>Snowflake</div>
         <div>orchestration</div><div>Azure Data Factory</div>
@@ -392,38 +399,6 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
     </div>
   </section>
 
-  <section aria-labelledby="rec-h">
-    <div class="sec-head"><span class="label">Recognition</span><h2 id="rec-h">Award from Infosys</h2></div>
-    <div class="award">
-      <button class="certbtn" id="certopen" type="button" aria-label="View the certificate larger"><img id="certimg" src="images/insta-award-certificate.jpg" loading="lazy" decoding="async" alt="INSTA Awards Certificate of Appreciation issued to Praneeth Mongar by Infosys, November 2025" width="1000" height="698"></button>
-      <div class="award-text">
-        <h3>INSTA Awards: Certificate of Appreciation</h3>
-        <p>Issued by Infosys in November 2025, with thanks for hard work and effort in project delivery.</p>
-        <p>It recognises the client facing delivery described in the Python validation case study. Select the certificate to view it larger.</p>
-      </div>
-    </div>
-    <dialog id="certdlg" aria-label="Certificate"><img alt="INSTA Awards Certificate of Appreciation issued to Praneeth Mongar"><button class="btn" id="certclose" type="button">Close</button></dialog>
-  </section>
-
-  <section aria-labelledby="skills-h">
-    <div class="sec-head"><span class="label">Skills</span><h2 id="skills-h">What I work with</h2><p>Select skills to see where I used them in my case studies and roles.</p></div>
-    <div class="filterbar" id="filterbar" aria-live="polite"></div>
-    <div class="skills">
-      <div class="card"><h3>Cloud and integration</h3>
-        <div class="chips"><button type="button" class="chip" data-skill="Azure Data Factory" aria-pressed="false">Azure Data Factory</button><button type="button" class="chip" data-skill="Azure DevOps" aria-pressed="false">Azure DevOps</button><button type="button" class="chip" data-skill="Azure Data Lake" aria-pressed="false">Azure Data Lake</button><button type="button" class="chip" data-skill="Job scheduler" aria-pressed="false">Job scheduler</button></div></div>
-      <div class="card"><h3>Warehousing</h3>
-        <div class="chips"><button type="button" class="chip" data-skill="Snowflake" aria-pressed="false">Snowflake</button><button type="button" class="chip" data-skill="Snow SQL" aria-pressed="false">Snow SQL</button><button type="button" class="chip" data-skill="Stored procedures" aria-pressed="false">Stored procedures</button><button type="button" class="chip" data-skill="Data Vault" aria-pressed="false">Data Vault: HUB, LINK, SAT</button></div></div>
-      <div class="card"><h3>Programming</h3>
-        <div class="chips"><button type="button" class="chip" data-skill="Python" aria-pressed="false">Python</button><button type="button" class="chip" data-skill="SQL" aria-pressed="false">SQL</button><button type="button" class="chip" data-skill="Scala" aria-pressed="false">Scala</button><button type="button" class="chip" data-skill="Java" aria-pressed="false">Java</button><button type="button" class="chip" data-skill="Shell scripting" aria-pressed="false">Shell scripting</button></div></div>
-      <div class="card"><h3>Big data</h3>
-        <div class="chips"><button type="button" class="chip" data-skill="Apache Spark" aria-pressed="false">Apache Spark</button><button type="button" class="chip" data-skill="Hadoop" aria-pressed="false">Hadoop</button><button type="button" class="chip" data-skill="Hive" aria-pressed="false">Hive</button></div></div>
-      <div class="card"><h3>Databases</h3>
-        <div class="chips"><button type="button" class="chip" data-skill="MySQL" aria-pressed="false">MySQL</button><button type="button" class="chip" data-skill="MongoDB" aria-pressed="false">MongoDB</button></div></div>
-      <div class="card"><h3>Delivery and reporting</h3>
-        <div class="chips"><button type="button" class="chip" data-skill="Git" aria-pressed="false">Git</button><button type="button" class="chip" data-skill="CI/CD" aria-pressed="false">CI/CD</button><button type="button" class="chip" data-skill="Linux" aria-pressed="false">Linux</button><button type="button" class="chip" data-skill="Power BI" aria-pressed="false">Power BI</button></div></div>
-    </div>
-  </section>
-
   <section aria-labelledby="exp-h">
     <div class="sec-head"><span class="label">Experience</span><h2 id="exp-h">Where I have done the work</h2></div>
     <div class="timeline">
@@ -478,6 +453,38 @@ a.themebtn{text-decoration:none;display:inline-flex;align-items:center}
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rec-h">
+    <div class="sec-head"><span class="label">Recognition</span><h2 id="rec-h">Award from Infosys</h2></div>
+    <div class="award">
+      <button class="certbtn" id="certopen" type="button" aria-label="View the certificate larger"><img id="certimg" src="images/insta-award-certificate.jpg" loading="lazy" decoding="async" alt="INSTA Awards Certificate of Appreciation issued to Praneeth Mongar by Infosys, November 2025" width="1000" height="698"></button>
+      <div class="award-text">
+        <h3>INSTA Awards: Certificate of Appreciation</h3>
+        <p>Issued by Infosys in November 2025, with thanks for hard work and effort in project delivery.</p>
+        <p>It recognises the client facing delivery described in the Python validation case study. Select the certificate to view it larger.</p>
+      </div>
+    </div>
+    <dialog id="certdlg" aria-label="Certificate"><img alt="INSTA Awards Certificate of Appreciation issued to Praneeth Mongar"><button class="btn" id="certclose" type="button">Close</button></dialog>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <div class="sec-head"><span class="label">Skills</span><h2 id="skills-h">What I work with</h2><p>Select skills to see where I used them in my case studies and roles.</p></div>
+    <div class="filterbar" id="filterbar" aria-live="polite"></div>
+    <div class="skills">
+      <div class="card"><h3>Cloud and integration</h3>
+        <div class="chips"><button type="button" class="chip" data-skill="Azure Data Factory" aria-pressed="false">Azure Data Factory</button><button type="button" class="chip" data-skill="Azure DevOps" aria-pressed="false">Azure DevOps</button><button type="button" class="chip" data-skill="Azure Data Lake" aria-pressed="false">Azure Data Lake</button><button type="button" class="chip" data-skill="Job scheduler" aria-pressed="false">Job scheduler</button></div></div>
+      <div class="card"><h3>Warehousing</h3>
+        <div class="chips"><button type="button" class="chip" data-skill="Snowflake" aria-pressed="false">Snowflake</button><button type="button" class="chip" data-skill="Snow SQL" aria-pressed="false">Snow SQL</button><button type="button" class="chip" data-skill="Stored procedures" aria-pressed="false">Stored procedures</button><button type="button" class="chip" data-skill="Data Vault" aria-pressed="false">Data Vault: HUB, LINK, SAT</button></div></div>
+      <div class="card"><h3>Programming</h3>
+        <div class="chips"><button type="button" class="chip" data-skill="Python" aria-pressed="false">Python</button><button type="button" class="chip" data-skill="SQL" aria-pressed="false">SQL</button><button type="button" class="chip" data-skill="Scala" aria-pressed="false">Scala</button><button type="button" class="chip" data-skill="Java" aria-pressed="false">Java</button><button type="button" class="chip" data-skill="Shell scripting" aria-pressed="false">Shell scripting</button></div></div>
+      <div class="card"><h3>Big data</h3>
+        <div class="chips"><button type="button" class="chip" data-skill="Apache Spark" aria-pressed="false">Apache Spark</button><button type="button" class="chip" data-skill="Hadoop" aria-pressed="false">Hadoop</button><button type="button" class="chip" data-skill="Hive" aria-pressed="false">Hive</button></div></div>
+      <div class="card"><h3>Databases</h3>
+        <div class="chips"><button type="button" class="chip" data-skill="MySQL" aria-pressed="false">MySQL</button><button type="button" class="chip" data-skill="MongoDB" aria-pressed="false">MongoDB</button></div></div>
+      <div class="card"><h3>Delivery and reporting</h3>
+        <div class="chips"><button type="button" class="chip" data-skill="Git" aria-pressed="false">Git</button><button type="button" class="chip" data-skill="CI/CD" aria-pressed="false">CI/CD</button><button type="button" class="chip" data-skill="Linux" aria-pressed="false">Linux</button><button type="button" class="chip" data-skill="Power BI" aria-pressed="false">Power BI</button></div></div>
     </div>
   </section>
 

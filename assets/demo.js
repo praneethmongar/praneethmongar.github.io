@@ -44,10 +44,16 @@
     if (!body) { say('Type a query first.', true); return; }
     if (!/^(select|with)\b/i.test(body)) { say('This demo only runs SELECT queries.', true); out.innerHTML = ''; return; }
     if (body.indexOf(';') !== -1) { say('Run one query at a time.', true); out.innerHTML = ''; return; }
-    try {
-      var t0 = performance.now(), res = db.exec(body), ms = Math.max(1, Math.round(performance.now() - t0));
-      render(res, ms);
-    } catch (e) { out.innerHTML = ''; say('SQL error: ' + e.message, true); }
+    runBtn.classList.remove('nudge'); out.innerHTML = ''; out.classList.remove('flash');
+    say('Running…'); runBtn.disabled = true;
+    setTimeout(function () { // a short pause so the visitor sees that the click did something
+      try {
+        var t0 = performance.now(), res = db.exec(body), ms = Math.max(1, Math.round(performance.now() - t0));
+        render(res, ms);
+      } catch (e) { out.innerHTML = ''; say('SQL error: ' + e.message, true); }
+      runBtn.disabled = false; out.classList.add('flash');
+      if (out.scrollIntoView) out.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }, 220);
   }
 
   function showSchema() {
@@ -66,15 +72,23 @@
     if (p) {
       box.value = PRESETS[p.getAttribute('data-preset')];
       [].forEach.call(root.querySelectorAll('[data-preset]'), function (b) { b.setAttribute('aria-pressed', b === p ? 'true' : 'false'); });
-      run(); return;
+      say('Question loaded. Press Run query to see the answer.'); out.innerHTML = ''; runBtn.classList.add('nudge'); runBtn.focus();
+      return;
     }
   });
   runBtn.addEventListener('click', run);
   box.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); } });
-  box.addEventListener('input', function () { [].forEach.call(root.querySelectorAll('[data-preset]'), function (b) { b.setAttribute('aria-pressed', 'false'); }); });
+  box.addEventListener('input', function () { runBtn.classList.add('nudge'); [].forEach.call(root.querySelectorAll('[data-preset]'), function (b) { b.setAttribute('aria-pressed', 'false'); }); });
+  var copyMsg = root.querySelector('.cc-msg'), copyIcon = copyBtn.innerHTML, copyTimer,
+      checkIcon = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
   copyBtn.addEventListener('click', function () {
-    var t = box.value, orig = copyBtn.textContent;
-    function done(ok) { copyBtn.textContent = ok ? 'Copied' : 'Select and press Ctrl+C'; if (!ok) { box.focus(); box.select(); } setTimeout(function () { copyBtn.textContent = orig; }, 1800); }
+    function done(ok) {
+      clearTimeout(copyTimer);
+      copyBtn.classList.toggle('ok', ok); copyBtn.innerHTML = ok ? checkIcon : copyIcon; copyMsg.textContent = ok ? 'Copied' : 'Press Ctrl+C to copy';
+      if (!ok) { box.focus(); box.select(); }
+      copyTimer = setTimeout(function () { copyBtn.classList.remove('ok'); copyBtn.innerHTML = copyIcon; copyMsg.textContent = ''; }, 2000);
+    }
+    var t = box.value;
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); }); else done(false);
   });
 
@@ -89,7 +103,8 @@
       box.value = PRESETS.stores;
       root.querySelector('[data-preset="stores"]').setAttribute('aria-pressed', 'true');
       root.setAttribute('data-ready', '1');
-      run();
+      say('Ready. Pick a question above, or press Run query.');
+      runBtn.classList.add('nudge');
     });
   }).catch(function (e) { say('Could not load the demo: ' + e.message, true); });
 }());

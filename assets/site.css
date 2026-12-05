@@ -186,7 +186,7 @@ html[data-width="wide"] .comments{max-width:880px}
 @media (max-width:520px){.share-row a span,.share-row button span{font-size:.88rem}}
 
 /* ---------- v6: blog cards, share menu, series progress, code blocks, theme icon ---------- */
-.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .pcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:border-color .15s,transform .15s,box-shadow .15s}
 .pcard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
 .pcard:focus-within{border-color:var(--accent)}
@@ -256,3 +256,6 @@ pre.has-head{margin-top:0;border:1px solid #2A3946;border-top:0;border-radius:0 
 .themetog{display:inline-grid;place-items:center;width:38px;min-width:38px;height:38px;padding:0!important;border-radius:999px}
 .topbar .tools .themetog,.tools .themetog{border-radius:8px;width:36px;min-width:36px;height:auto;min-height:34px}
 .themetog svg{width:18px;height:18px}
+
+/* Footer lines up with the page column: reading pages are 720px wide, so the footer is too. */
+body:has(> main > article) .sf-in{max-width:720px}
